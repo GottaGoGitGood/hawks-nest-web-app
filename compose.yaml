@@ -1,25 +1,55 @@
+volumes:
+  database:
+  var:
+  vendor:
 
 services:
-###> doctrine/doctrine-bundle ###
   database:
-    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    container_name: app_database
+    hostname: database
+    image: mariadb:10.11
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-app}
-      # You should definitely change the password in production
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
-      POSTGRES_USER: ${POSTGRES_USER:-app}
-    healthcheck:
-      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
-      timeout: 5s
-      retries: 5
-      start_period: 60s
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MARIADB_DATABASE: app
+      MYSQL_USER: ${MYSQL_USER:-symfony}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-symfony}
     volumes:
-      - database_data:/var/lib/postgresql/data:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      # - ./docker/db/data:/var/lib/postgresql/data:rw
-###< doctrine/doctrine-bundle ###
-
-volumes:
-###> doctrine/doctrine-bundle ###
-  database_data:
-###< doctrine/doctrine-bundle ###
+      - database:/var/lib/mysql
+  php:
+    container_name: app_php
+    hostname: app_php
+    image: micahw156/php:8.4-fpm
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html
+      - var:/var/www/html/var
+      - vendor:/var/www/html/vendor
+      - ${HOME}/docker/.ssh:/home/webmxr/.ssh
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: mysql://symfony:symfony@database:3306/app?mariadb-10.11&charset=utf8mb4
+    depends_on:
+      - database
+  nginx:
+    container_name: app_nginx
+    hostname: app_nginx
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - ${NGINX_PORT:-8080}:80
+    volumes:
+      - .:/var/www/html
+      - ./.docker/nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - php
+      - database
+  phpmyadmin:
+    container_name: app_phpmyadmin
+    hostname: phpmyadmin
+    image: phpmyadmin
+    restart: unless-stopped
+    ports:
+      - 8081:80
+    environment:
+      - PMA_HOST=database
