@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -12,5 +13,11 @@ final class PagesController extends AbstractController
     public function index(): Response
     {
         return $this->render('frontpage.html.twig');
+    }
+
+    #[Route('/return', name: 'app_return')]
+    public function return(): RedirectResponse
+    {
+        return $this->redirectToRoute('app_frontpage');
     }
 }
