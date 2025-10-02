@@ -12,6 +12,27 @@
 
     </head>
     <body>
+    <a href="{{ path('app_frontpage') }}">Home</a>
+{% if is_granted('ROLE_USER') %}
+  <a href="{{ path('admin') }}">Admin</a>
+  <a href="{{ path('app_logout') }}">Logout</a>
+{% else %}
+  <a href="{{ path('app_login') }}">Login</a>
+{% endif %}
+
         {% block body %}{% endblock %}
+
+
+        <main>
+{% for label, messages in app.flashes(['error', 'warning', 'notice']) %}
+  {% for message in messages %}
+    <div class="flash-message flash-{{ label }}">
+       {{ message }}
+    </div>
+  {% endfor %}
+{% endfor %}
+
+        </main>
     </body>
 </html>
+
