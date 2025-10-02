@@ -29,8 +29,9 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         // Find icons at https://fontawesome.com/v5/search?m=free&s=solid
-        // @todo limit choices by role
-        yield MenuItem::linkToCrud('User', 'fas fa-user', User::class);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            yield MenuItem::linkToCrud('User', 'fas fa-user', User::class);
+        }
         yield MenuItem::linkToRoute('Return To Site', 'fa fa-home', 'app_return');
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
