@@ -11,14 +11,38 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100;200;300;400;500;600;700;800;900&display=swap">
 </head>
 <body>
+
+<!-- Header Bar -->
+<div style="background-color:#003366;color:white;padding:2rem 2rem;">
+<div style="display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;">
+<div style="font-size:1.5rem;font-weight:700;letter-spacing:.5px;">
+
+       <img
+    src="https://www.hfcc.edu/modules/custom/hfcglobal/images/hfc-futuredriven-white.svg"
+        alt="Henry Ford College – Future Driven"
+        style="height:110px"
+
+>
+</div>
+
+
+</div>
+</div>
+
+
+  <div>
     <a href="{{ path('app_frontpage') }}">Home</a>
-    {% if is_granted('ROLE_USER') %}
+            {% if is_granted('ROLE_USER') %}
     <a href="{{ path('admin') }}">Admin</a>
     <a href="{{ path('app_logout') }}">Logout</a>
-    {% else %}
+            {% else %}
     <a href="{{ path('app_login') }}">Login</a>
-    {% endif %}
-       
+            {% endif %}
+</div>
+
+
+
+
     <main>
     {% for label, messages in app.flashes(['error', 'warning', 'notice']) %}
         {% for message in messages %}
