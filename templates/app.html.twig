@@ -13,35 +13,31 @@
 <body>
 
 <!-- Header Bar -->
-<div style="background-color:#003366;color:white;padding:2rem 2rem;">
-<div style="display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;">
-<div style="font-size:1.5rem;font-weight:700;letter-spacing:.5px;">
-
-       <img
-    src="https://www.hfcc.edu/modules/custom/hfcglobal/images/hfc-futuredriven-white.svg"
-        alt="Henry Ford College – Future Driven"
-        style="height:110px"
-
->
+<div class="headerBackground">
+    <div class="headerBar">
+        <div>
+            <img
+                src="https://www.hfcc.edu/modules/custom/hfcglobal/images/hfc-futuredriven-white.svg"
+                alt="Henry Ford College – Future Driven"
+                style="height: 110px">
+        </div>
+        <div class="headerText">
+            <div>
+                <a href="{{ path('app_frontpage') }}" class="headerButtonBox">Hawks' Nest</a>
+            </div>
+            <div>
+                {% if is_granted('ROLE_USER') %}
+                    <a href="{{ path('admin') }}">Admin</a>
+                    </div>
+                    <div>
+                        <a href="{{ path('app_logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="headerButtonBox">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 </div>
-
-
-</div>
-</div>
-
-
-  <div>
-    <a href="{{ path('app_frontpage') }}">Home</a>
-            {% if is_granted('ROLE_USER') %}
-    <a href="{{ path('admin') }}">Admin</a>
-    <a href="{{ path('app_logout') }}">Logout</a>
-            {% else %}
-    <a href="{{ path('app_login') }}">Login</a>
-            {% endif %}
-</div>
-
-
-
 
     <main>
     {% for label, messages in app.flashes(['error', 'warning', 'notice']) %}

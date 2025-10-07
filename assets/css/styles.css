@@ -6,31 +6,88 @@ body {
     font-family: var(--main-font);
     font-size: var(--initial-font-size);
 
-     td label { font-size: 0.85em ; padding-right: 0.2em; }
-    label { font-size: 0.77em; padding-right: 0.2em; }
-    input { font-family: sans-serif; }
-        instructions {
+    td label {
+        padding-right: 0.2em;
+        font-size: 0.85em;
+    }
+    label {
+        padding-right: 0.2em;
+        font-size: 0.77em;
+    }
+    input {
+        font-family: sans-serif;
+    }
+    .instructions {
+        margin: 0 10px 10px 0;
         color: #4d6d8b;
-        font-size: 0.8em;            margin: 0 10px 10px 0
+        font-size: 0.8em;
     }
     .alertbox {
+        margin: 0 1em 1em;
+        padding: 0.5em 0 1em;
+        text-align: center;
+        border: 1px solid #300;
         background: #ffa;
-            border: 1px solid #300;
-            font: 13px/1.5 Arial, Helvetica, sans-serif;
-            margin: 0 1em 1em;
-            padding: 0.5em 0 1em;
-            text-align: center;
-        }
+        font:
+            13px/1.5 Arial,
+            Helvetica,
+            sans-serif;
+    }
     .alertbox strong {
-        color: #C00;
-       }
+        color: #c00;
+    }
 
-       .card {
-        border: 3px solid #333;   /* dark gray border */
-        border-radius: 8px;       /* keep corners slightly rounded */
+    .card {
+        border: 3px solid #333; /* dark gray border */
+        border-radius: 8px; /* keep corners slightly rounded */
+    }
+
+    .optionsBox {
+        flex: 0 0 30%;
+        padding: 40px;
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+    }
+
+    .optionsContainer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 50vh;
+        padding: 0 5%;
+        background-color: #f8f9fa;
+    }
+
+    .headerText {
+        letter-spacing: 0.5px;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .headerBackground {
+        padding: 2rem 2rem;
+        color: white;
+        background-color: #036;
+    }
+
+    .headerBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .headerButtonBox {
+        flex: 0 0 30%;
+        padding: 5px;
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+    }
 }
-
-
-}
-
-
