@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\VisitStatus;
 use App\Repository\VisitRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -23,6 +24,10 @@ class Visit
     #[ORM\Column]
     #[Groups(['get_user', 'get_visit'])]
     private ?\DateTime $date = null;
+
+    #[ORM\Column(enumType: VisitStatus::class)]
+    #[Groups(['get_visit'])]
+    private ?VisitStatus $visitStatus = null;
 
     public function getId(): ?int
     {
@@ -49,6 +54,18 @@ class Visit
     public function setDate(\DateTime $date): static
     {
         $this->date = $date;
+
+        return $this;
+    }
+
+    public function getVisitStatus(): ?VisitStatus
+    {
+        return $this->visitStatus;
+    }
+
+    public function setVisitStatus(VisitStatus $visitStatus): static
+    {
+        $this->visitStatus = $visitStatus;
 
         return $this;
     }
