@@ -34,8 +34,11 @@ class UserCrudController extends AbstractCrudController
                 ->allowMultipleChoices()
                 ->renderExpanded()
                 ->setChoices([
-                    'User' => 'ROLE_USER',
+                    'Student' => 'ROLE_STUDENT',
                     'Admin' => 'ROLE_ADMIN',
+                    'Student Staff' => 'ROLE_STUDENTSTAFF',
+                    'Staff' => 'ROLE_STAFF',
+                    'Supervisor' => 'ROLE_SUPERVISOR',
                 ]),
             TextField::new('plainPassword')
                 ->hideOnIndex()
