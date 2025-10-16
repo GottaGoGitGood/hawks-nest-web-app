@@ -61,7 +61,6 @@ input {
     font-size: 1.25rem;
 }
 
-
 .optionsContainer {
     display: flex;
     align-items: center;
@@ -98,8 +97,6 @@ input {
     gap: 1.5rem;
 }
 
-
-
 .headerButtonBox {
     padding: 0.25rem 1rem;
     text-align: center;
@@ -115,69 +112,56 @@ input {
 }
 
 .footer-middle {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  font-size: 0.85rem;
-
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 0.85rem;
 }
 
 .footer-left {
-  display: flex;
-  flex-direction: column;
-
-
+    display: flex;
+    flex-direction: column;
 }
 
 .footer-right {
     flex-direction: column;
     text-align: right;
     font-size: 1rem;
-
 }
-
 
 .site-footer {
-  background-color: #002b5c; /* HFC blue */
-  color: #fff;
-  font-size: 0.9rem;
-  padding: 2rem 1rem;
+    padding: 2rem 1rem;
+    color: #fff;
+    background-color: #002b5c; /* HFC blue */
+    font-size: 0.9rem;
 }
 
-.site-footer a{
-  color: white;
+.site-footer a {
+    color: white;
 }
-
-
 
 .footer-container {
-  display: flex;
-  align-items:  center;
-  align-content: space-around;
-  justify-content: space-between;
-
-  flex-wrap: wrap;
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 2rem;
 }
 
-
 .footer-logo {
-  width: 140px;
-  height: 110px;
-
+    width: 140px;
+    height: 110px;
 }
 
 .footer-bottom {
-  text-align: center;
-  border-top: 1px solid #fff;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  font-size: 1.25rem;
-  color: white;
-  text-decoration-color: white;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    text-align: center;
+    color: white;
+    border-top: 1px solid #fff;
+    font-size: 1.25rem;
+    text-decoration-color: white;
 }
-
-
-
