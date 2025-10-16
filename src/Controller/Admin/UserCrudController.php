@@ -46,7 +46,9 @@ class UserCrudController extends AbstractCrudController
                     'first_options' => ['label' => 'Password', 'attr' => ['style' => 'width: 32ch']],
                     'second_options' => ['label' => 'Repeat Password', 'attr' => ['style' => 'width: 32ch']],
                     'required' => false,
-                ]),
+                ])
+                ->hideOnIndex()
+                ->hideOnDetail(),
         ];
     }
 

@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\User;
+use App\Entity\Visit;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -31,6 +32,7 @@ class DashboardController extends AbstractDashboardController
         // Find icons at https://fontawesome.com/v5/search?m=free&s=solid
         if ($this->isGranted('ROLE_ADMIN')) {
             yield MenuItem::linkToCrud('User', 'fas fa-user', User::class);
+            yield MenuItem::linkToCrud('Visit', 'fas fa-user-clock', Visit::class);
         }
         yield MenuItem::linkToRoute('Return To Site', 'fa fa-home', 'app_return');
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
