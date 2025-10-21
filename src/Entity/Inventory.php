@@ -1,5 +1,5 @@
 <?php
-
+ 
 namespace App\Entity;
 
 use App\Repository\InventoryRepository;
@@ -30,10 +30,10 @@ class Inventory
     private ?string $allergens = null;
 
     #[ORM\Column]
-    private ?int $on_hand = null;
+    private ?int $onHand = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $expiration_date = null;
+    private ?\DateTime $expirationDate = null;
 
     public function getId(): ?int
     {
@@ -102,24 +102,24 @@ class Inventory
 
     public function getOnHand(): ?int
     {
-        return $this->on_hand;
+        return $this->onHand;
     }
 
-    public function setOnHand(int $on_hand): static
+    public function setOnHand(int $onHand): static
     {
-        $this->on_hand = $on_hand;
+        $this->onHand = $onHand;
 
         return $this;
     }
 
     public function getExpirationDate(): ?\DateTime
     {
-        return $this->expiration_date;
+        return $this->expirationDate;
     }
 
-    public function setExpirationDate(\DateTime $expiration_date): static
+    public function setExpirationDate(\DateTime $expirationDate): static
     {
-        $this->expiration_date = $expiration_date;
+        $this->expirationDate = $expirationDate;
 
         return $this;
     }
