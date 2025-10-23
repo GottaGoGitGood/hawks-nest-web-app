@@ -4,10 +4,9 @@ namespace App\Controller\Admin;
 
 use App\Entity\Inventory;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 
 #[IsGranted('ROLL_ADMIN')]
 class InventoryCrudController extends AbstractCrudController
@@ -17,7 +16,7 @@ class InventoryCrudController extends AbstractCrudController
         return Inventory::class;
     }
 
-
+    #[\Override]
     public function configureFields(string $pageName): iterable
     {
         return [
@@ -30,5 +29,4 @@ class InventoryCrudController extends AbstractCrudController
             DateField::new('expirationDate'),
         ];
     }
-
 }
