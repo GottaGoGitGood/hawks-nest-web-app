@@ -42,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
      * @var Collection<int, Visit>
      */
     #[ORM\OneToMany(targetEntity: Visit::class, mappedBy: 'user', orphanRemoval: true)]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user'])]
     private Collection $visits;
 
     public function __construct()
