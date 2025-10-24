@@ -26,7 +26,7 @@ class Inventory
     #[ORM\Column(length: 255)]
     private ?string $description = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $allergens = null;
 
     #[ORM\Column]
@@ -93,7 +93,7 @@ class Inventory
         return $this->allergens;
     }
 
-    public function setAllergens(string $allergens): static
+    public function setAllergens(?string $allergens): static
     {
         $this->allergens = $allergens;
 
