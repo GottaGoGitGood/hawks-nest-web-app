@@ -2,42 +2,30 @@
 
 namespace App\Controller;
 
-use App\Entity\User;
 use App\Entity\Visit;
-use Doctrine\Persistence\ManagerRegistry;
-use Firebase\JWT\JWT;
-use Firebase\JWT\Key;
+use App\Service\AuthorizationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ApiVisitController extends AbstractController
 {
     public function __construct(
-        private readonly RequestStack $requestStack,
-        private readonly ManagerRegistry $doctrine,
+        private readonly AuthorizationService $authService,
     ) {
     }
 
     #[Route('/api/visit/{visit}', name: 'api_visit', methods: ['GET'])]
-    public function apiVisit(Visit $visit): JsonResponse
+    public function getVisit(Visit $visit): JsonResponse
     {
-        $headers = $this->requestStack->getCurrentRequest()->headers;
-        $authorization = $headers->get('Authorization');
-        $authorization = preg_replace('/^Bearer /', '', (string) $authorization);
-
-        $key = $_ENV['JWT_SECRET'];
-        try {
-            $token = JWT::decode($authorization, new Key($key, 'HS256'));
-        } catch (\Exception $e) {
-            return $this->json(['error' => $e->getMessage()], 401);
+        $result = $this->authService->authorizeUser();
+        if (isset($result['error'])) {
+            return $this->json(['error' => $result['error']], 401);
         }
-
-        $user = $this->doctrine->getRepository(User::class)->find($token->sub);
+        $user = $result['user'];
 
         if ($user->getId() !== $visit->getUser()->getId()) {
-            return $this->json(['error' => 'access denied'], 403);
+            return $this->json(['error' => 'Access denied'], 403);
         }
 
         return $this->json(
