@@ -15,14 +15,11 @@ final class PagesController extends AbstractController
         return $this->render('frontpage.html.twig');
     }
 
-#[Route('/about', name: 'app_about')]
-    public function aboutPage(): Response
+    #[Route('/placeorders', name: 'app_placeOrders')]
+    public function placeOrdersPage(): Response
     {
-        return $this->render('about.html.twig');
+        return $this->render('placeorders.html.twig');
     }
-
-
-
 
     #[Route('/return', name: 'app_return')]
     public function return(): RedirectResponse
