@@ -1,0 +1,17 @@
+meta {
+  name: Visit Update
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{hostname}}/api/visit/2/edit
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "status": "InProgress"
+  }
+}
