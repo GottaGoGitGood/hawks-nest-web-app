@@ -74,7 +74,7 @@ final class ApiVisitController extends AbstractController
         );
     }
 
-    #[Route('/api/visit/edit/{visit}', name: 'update_visit', methods: ['PUT'])]
+    #[Route('/api/visit/{visit}/edit', name: 'update_visit', methods: ['PUT'])]
     public function updateVisit(Visit $visit, Request $request): JsonResponse
     {
         $result = $this->authService->authorizeUser();
