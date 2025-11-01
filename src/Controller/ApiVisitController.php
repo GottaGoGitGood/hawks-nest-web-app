@@ -44,7 +44,7 @@ final class ApiVisitController extends AbstractController
         );
     }
 
-    #[Route('/api/visit/', name: 'create_visit', methods: ['POST'])]
+    #[Route('/api/visit/add', name: 'create_visit', methods: ['POST'])]
     public function createVisit(): JsonResponse
     {
         $result = $this->authService->authorizeUser();
