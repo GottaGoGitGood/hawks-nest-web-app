@@ -1,0 +1,122 @@
+{% extends 'app.html.twig' %}
+
+{% block title %}Schedule a Visit{% endblock %}
+
+
+{% block body %}
+<section class="sv">
+
+  <!-- Banner -->
+    <header
+    class="sv-banner"
+    style="background: 
+    linear-gradient(rgba(0, 22, 48, 0.6), rgba(0, 21, 44, 0.45)),
+    url('{{ asset('images/hawksnest-crop.jpg') }}') center/cover no-repeat;"
+    aria-label="Hawks’ Nest pantry banner">
+    <div class="sv-banner__content">
+        <h1 class="sv-title">Schedule a Visit</h1>
+        <p class="sv-subtitle">Book an appointment to visit the Hawks’ Nest Pantry</p>
+    </div>
+    </header>
+
+
+  <!-- Main -->
+  <div class="sv-wrap">
+    <div class="sv-grid">
+
+      <!-- Left column -->
+      <main class="sv-card">
+
+        <form>
+          <h2 class="sv-h2">Student Information</h2>
+
+          <!-- Reason for Visit -->
+          <div class="sv-row">
+            <label for="visitPurpose">
+                <span class="sv-label-text">Reason for Visit *</span>
+                <select class="sv-input" id="visitPurpose" name="visitPurpose" required>
+                    <option value="Select a reason"</option>
+                    <option>Pick up an existing order</option>
+                    <option>Register for pantry services</option>
+                    <option>Meet with pantry staff</option>
+                    <option>Other</option>
+                </select>
+            </label>
+          </div>
+
+          <div class="sv-row">
+            <label>
+              <span class="sv-label-text">Name (First &amp; Last) *</span>
+              <input class="sv-input" type="text" name="name" autocomplete="name">
+            </label>
+            <label>
+              <span class="sv-label-text">Hawkmail Email Address *</span>
+              <input class="sv-input" type="email" name="hawkmail" placeholder="you@hawkmail.hfcc.edu">
+            </label>
+          </div>
+
+          <div class="sv-row">
+            <label>
+              <span class="sv-label-text">Phone Number *</span>
+              <input class="sv-input" type="tel" name="phone">
+            </label>
+            <label>
+              <span class="sv-label-text">HFC Student ID Number *</span>
+              <input class="sv-input" type="text" name="studentId">
+              <p class="sv-muted">Please bring your student ID during your visit.</p>
+            </label>
+          </div>
+
+          <hr class="sv-line">
+
+          <h2 class="sv-h2">Choose Date &amp; Time</h2>
+
+          <div class="sv-row">
+            <label>
+              <span class="sv-label-text">Date *</span>
+              <input class="sv-input" type="date" name="date">
+            </label>
+            <label>
+              <span class="sv-label-text">Time *</span>
+              <select class="sv-input" name="time">
+                <option value="">Select a time</option>
+                <option>12:00 PM</option><option>12:30 PM</option>
+                <option>1:00 PM</option><option>1:30 PM</option>
+                <option>2:00 PM</option><option>2:30 PM</option>
+                <option>3:00 PM</option><option>3:30 PM</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="sv-actions">
+            <button type="reset" class="sv-btn sv-btn--ghost">Clear</button>
+            <button type="submit" class="sv-btn sv-btn--primary">Schedule Appointment</button>
+          </div>
+        </form>
+      </main>
+
+      <!-- Right column -->
+      <aside class="sv-card sv-side" aria-label="Contact, hours, and location">
+        <section class="sv-block">
+          <h2 class="sv-h2">Contact &amp; Hours</h2>
+          <p>Monday - Thursday • 11:00 AM – 4:00 PM</p>
+          <p>(313) 317-6529</p>
+          <p>hawksnest@hawkmail.hfcc.edu</p>
+        </section>
+
+        <section class="sv-block">
+          <h2 class="sv-h2">Location</h2>
+          <p>5101 Evergreen Rd, Dearborn, MI</p>
+          <p>Andrew A. Mazzara Administrative Services & Conference Center, Building (L)</p>
+        </section>
+
+        <section class="sv-block">
+          <h2 class="sv-h2">Eligibility</h2>
+          <p>Students must be enrolled at Henry Ford College during the current academic semester and have a valid student ID.</p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
