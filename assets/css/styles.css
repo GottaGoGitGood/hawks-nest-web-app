@@ -170,167 +170,164 @@ input {
 
 /* Main page wrapper */
 .sv {
-  background: #f7f7f9;
-  min-height: 100vh;
-  font-family: var(--main-font, sans-serif);
-  color: var(--font-color, #0f1a2a);
+    min-height: 100vh;
+    color: var(--font-color, #0f1a2a);
+    background: #f7f7f9;
+    font-family: var(--main-font, sans-serif);
 }
-
 
 /* Banner */
 .sv-banner {
-  position: relative;
-  height: 260px;
-  overflow: hidden;
+    position: relative;
+    overflow: hidden;
+    height: 260px;
 }
 .sv-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: inherit; /* copies the same background from the inline style */
-  filter: blur(2px) brightness(0.9); /* adds soft blur and dimming */
-  z-index: 0;
+    position: absolute;
+    z-index: 0;
+    content: "";
+    filter: blur(2px) brightness(0.9); /* adds soft blur and dimming */
+    background: inherit; /* copies the same background from the inline style */
+    inset: 0;
 }
 .sv-banner__content {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #fff;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: #fff;
 }
 
 .sv-title {
-  font-size: 3rem;
-  margin-top: 0;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 0;
+    text-shadow: 1px 1px 4px rgb(0, 0, 0, 0.8);
+    font-size: 3rem;
 }
 
 .sv-subtitle {
-  font-size: 1.5rem;
-  opacity: 0.9;
-  margin-top: 0.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 0.3rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 4px rgb(0, 0, 0, 0.8);
+    font-size: 1.5rem;
 }
-
 
 /* Layout */
 .sv-wrap {
-  max-width: fit-content;
-  margin: 0 auto;
-  padding: 2rem;
+    max-width: fit-content;
+    margin: 0 auto;
+    padding: 2rem;
 }
 .sv-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;  /* wide form, narrow sidebar */
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* wide form, narrow sidebar */
+    gap: 1.5rem;
+    margin-top: 1.5rem;
 }
 
 /* Cards */
 .sv-card {
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
-  padding: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgb(0, 0, 0, 0.1);
 }
 
 .sv-h2 {
-  font-size: 1.4rem;
-  margin-bottom: 0.75rem;
-  color: #0f1a2a;
-  font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #0f1a2a;
+    font-size: 1.4rem;
+    font-weight: 600;
 }
 
 .sv-side {
-  display: grid;
-  gap: 1rem;
+    display: grid;
+    gap: 1rem;
 }
 
 /* Text styles */
 .sv-muted {
-  color: #6b7280;
-  font-size: 0.85rem;
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
+    color: #6b7280;
+    font-size: 0.85rem;
 }
 
 /* Form */
 .sv-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 .sv-label-text {
-  font-size: 1rem;
-  font-weight: 500;
+    font-size: 1rem;
+    font-weight: 500;
 }
 .sv-input {
-  width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 0.5rem;
-  font-size: 0.95rem;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
 }
 .sv-line {
-  border: none;
-  height: 1px;
-  background: #e6e6e6;
-  margin: 1rem 0;
+    height: 1px;
+    margin: 1rem 0;
+    border: none;
+    background: #e6e6e6;
 }
 
 /* Buttons */
 .sv-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
 }
 .sv-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 0.6rem 1rem;
-  font-weight: 600;
-  cursor: pointer;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
 }
 .sv-btn--primary {
-  background: #1f7a5b;
-  color: white;
+    color: white;
+    background: #1f7a5b;
 }
 .sv-btn--ghost {
-  background: #eef2f7;
-  color: #173256;
+    color: #173256;
+    background: #eef2f7;
 }
 .sv-btn--primary:hover {
-  background-color: #176b4f;
+    background-color: #176b4f;
 }
 .sv-btn--ghost:hover {
-  background-color: #dfe3eb;
+    background-color: #dfe3eb;
 }
 
 /* Sidebar blocks */
 .sv-block {
-  background: #f5f8fc;
-  border: 1px solid #e6ebf3;
-  border-radius: 8px;
-  padding: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #e6ebf3;
+    border-radius: 8px;
+    background: #f5f8fc;
 }
-
 
 /* Responsive for tablets/phones */
 @media (max-width: 1024px) {
-  .sv-grid {
-    grid-template-columns: 1fr; /* make grid single column */
-  }
-  .sv-row {
-    grid-template-columns: 1fr;  /*stack form fields vertically */
-  }
-  .sv-wrap {
-    padding: 1rem;  /* reduce side padding on small screens */
-  }
+    .sv-grid {
+        grid-template-columns: 1fr; /* make grid single column */
+    }
+    .sv-row {
+        grid-template-columns: 1fr; /* stack form fields vertically */
+    }
+    .sv-wrap {
+        padding: 1rem; /* reduce side padding on small screens */
+    }
 }
 
 /* End schedule visit style */
