@@ -1,8 +1,17 @@
+html,
+body {
+    height: 100%;
+}
+
 html {
     font-size: 100%;
 }
 
 body {
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* header | content | footer */
+    min-height: 100vh;
+    margin: 0; /* <-- important */
     color: var(--font-color);
     font-family: var(--main-font);
     font-size: var(--initial-font-size);
@@ -542,17 +551,6 @@ a:hover,
     transform: rotate(45deg);
     border: solid white;
     border-width: 0 2px 2px 0;
-}
-
-html,
-body {
-    height: 100%;
-}
-body {
-    display: grid;
-    grid-template-rows: auto 1fr auto; /* header | content | footer */
-    min-height: 100vh;
-    margin: 0; /* <-- important */
 }
 
 .site-footer {
