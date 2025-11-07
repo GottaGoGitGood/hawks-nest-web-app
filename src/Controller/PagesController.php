@@ -31,6 +31,7 @@ final class PagesController extends AbstractController
     public function termsTest(): Response
     {
         $termArray = $this->smstrSvc->getAllTerms();
+
         return $this->render('terms.html.twig', ['terms' => $termArray]);
     }
 
