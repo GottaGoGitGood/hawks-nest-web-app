@@ -183,6 +183,9 @@ input {
     position: relative;
     overflow: hidden;
     height: 260px;
+    background:
+        linear-gradient(rgb(0, 22, 48, 0.6), rgb(0, 21, 44, 0.45)),
+        url("../images/hawksnest-crop.jpg") center/cover no-repeat;
 }
 .sv-banner::before {
     position: absolute;
