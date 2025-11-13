@@ -20,4 +20,10 @@ final class PagesController extends AbstractController
     {
         return $this->redirectToRoute('app_frontpage');
     }
+
+    #[Route('/schedulevisit', name: 'schedulevisit')]
+    public function scheduleVisit(): Response
+    {
+        return $this->render('schedule_visit.html.twig');
+    }
 }
