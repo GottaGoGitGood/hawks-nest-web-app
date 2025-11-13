@@ -45,8 +45,15 @@ input {
 }
 
 .optionsBox {
-    flex: 0 0 30%;
+    display: block;
+    flex: 0 0 28%;
+    padding: 25px 15px;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
     text-align: center;
+    text-decoration: none;
+    color: black;
     border: 2px solid black;
     border-radius: 10px;
     background: white;
@@ -54,20 +61,35 @@ input {
 }
 
 .optionsBox h2 {
+    margin-bottom: 10px;
     font-weight: 700;
 }
 
 .optionsBox p {
+    margin: 0;
     font-size: 1.25rem;
 }
 
 .optionsContainer {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    box-sizing: border-box;
     height: 50vh;
     padding: 0 5%;
     background-color: #f8f9fa;
+    gap: 1.5rem;
+}
+.optionsBox:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 16px rgb(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 .headerText {
