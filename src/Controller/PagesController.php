@@ -26,8 +26,36 @@ final class PagesController extends AbstractController
     public function placeOrdersPage(): Response
     {
         return $this->render('placeorders.html.twig', [
+            'categories' => $this->getCategories(),
             'items' => $this->entityManager->getRepository(Inventory::class)->findAll(),
         ]);
+    }
+
+    #[Route('/placeorders/{category}', name: 'app_placeOrdersCategory')]
+    public function placeOrdersCategoryPage(string $category): Response
+    {
+        return $this->render('placeorders.html.twig', [
+            'categories' => $this->getCategories(),
+            'items' => $this->entityManager->getRepository(Inventory::class)->findBy(['category' => $category]),
+        ]);
+    }
+
+    private function getCategories(): array
+    {
+        return [
+            'beans' => 'Beans',
+            'breakfast' => 'Breakfast',
+            'canned_vegetables' => 'Canned Vegetables',
+            'fruit' => 'Fruit',
+            'meal_prep' => 'Meal prep',
+            'meat' => 'Meat',
+            'miscellaneous' => 'Miscellaneous',
+            'personal_care' => 'Personal Care',
+            'ramen_mac_and_cheese' => 'Ramen/Mac and Cheese',
+            'snack' => 'Snack',
+            'soup_canned' => 'Soup/Canned',
+            'startch_and_sauce' => 'Starch and Sauce',
+        ];
     }
 
     #[Route('/return', name: 'app_return')]

@@ -9,19 +9,9 @@
   <aside class="catalogSidebar">
     <h2>Categories</h2>
     <ul class="categoryList">
-      <li><a href="#">Beans</a></li>
-      <li><a href="#">Breakfast</a></li>
-      <li><a href="#">Canned Vegetables</a></li>
-      <li><a href="#">Fruit</a></li>
-      <li><a href="#">Meal Prep</a></li>
-      <li><a href="#">Meat</a></li>
-      <li><a href="#">Miscellaneous</a></li>
-      <li><a href="#">Personal Care</a></li>
-      <li><a href="#">Ramen/Mac and Cheese</a></li>
-      <li><a href="#">Snacks</a></li>
-      <li><a href="#">Soup/Canned</a></li>
-      <li><a href="#">Starch and Sauce</a></li>
-      <li><a href="#">Hygiene Products</a></li>
+    {% for key, category in categories %}
+      <li><a href="{{path('app_placeOrdersCategory', {'category': key})}}">{{category}}</a></li>
+      {% endfor %}
     </ul>
   </aside>
 
