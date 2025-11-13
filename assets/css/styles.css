@@ -168,7 +168,6 @@ input {
     text-decoration-color: white;
 }
 
-<<<<<<< HEAD
 /* Begin schedule visit style */
 
 /* Main page wrapper */
@@ -335,7 +334,7 @@ input {
 }
 
 /* End schedule visit style */
-=======
+
 /* Grid and cateogories for place order */
 .catalogLayout {
     display: grid;
@@ -537,4 +536,3 @@ body {
     grid-row: 3;
     margin-top: 0;
 }
->>>>>>> ca8236aafb707a78f3fdf44f31812947f1d4091a
