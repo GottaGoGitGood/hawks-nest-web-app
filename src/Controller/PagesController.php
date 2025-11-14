@@ -32,7 +32,7 @@ final class PagesController extends AbstractController
     {
         return $this->render('schedule_visit.html.twig');
     }
-    
+
     #[Route('/learn', name: 'app_learn')]
     public function learn(): Response
     {
