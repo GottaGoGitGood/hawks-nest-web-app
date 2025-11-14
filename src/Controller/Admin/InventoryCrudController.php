@@ -10,7 +10,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-#[IsGranted('ROLL_ADMIN')]
+#[IsGranted('ROLL_STUWRK')]
 class InventoryCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
