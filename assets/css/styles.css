@@ -48,11 +48,6 @@ input {
     color: #c00;
 }
 
-.card {
-    border: 3px solid #333; /* dark gray border */
-    border-radius: 8px; /* keep corners slightly rounded */
-}
-
 .optionsBox {
     flex: 0 0 30%;
     text-align: center;
