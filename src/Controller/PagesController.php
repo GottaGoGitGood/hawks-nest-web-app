@@ -26,4 +26,10 @@ final class PagesController extends AbstractController
     {
         return $this->redirectToRoute('app_frontpage');
     }
+
+    #[Route('/learn', name: 'app_learn')]
+    public function learn(): Response
+    {
+        return $this->render('learn.html.twig');
+    }
 }
