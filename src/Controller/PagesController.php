@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Inventory;
+use App\Service\SemesterDataService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -13,6 +14,7 @@ final class PagesController extends AbstractController
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly SemesterDataService $smstrSvc,
     ) {
     }
 
@@ -58,9 +60,23 @@ final class PagesController extends AbstractController
         ];
     }
 
+    #[Route('/terms', name: 'terms_test')]
+    public function termsTest(): Response
+    {
+        $termArray = $this->smstrSvc->getAllTerms();
+
+        return $this->render('terms.html.twig', ['terms' => $termArray]);
+    }
+
     #[Route('/return', name: 'app_return')]
     public function return(): RedirectResponse
     {
         return $this->redirectToRoute('app_frontpage');
+    }
+
+    #[Route('/learn', name: 'app_learn')]
+    public function learn(): Response
+    {
+        return $this->render('learn.html.twig');
     }
 }
