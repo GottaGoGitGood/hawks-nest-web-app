@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Service\SemesterDataService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -9,6 +10,11 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PagesController extends AbstractController
 {
+    public function __construct(
+        private readonly SemesterDataService $smstrSvc,
+    ) {
+    }
+
     #[Route('/', name: 'app_frontpage')]
     public function index(): Response
     {
@@ -19,6 +25,14 @@ final class PagesController extends AbstractController
     public function placeOrdersPage(): Response
     {
         return $this->render('placeorders.html.twig');
+    }
+
+    #[Route('/terms', name: 'terms_test')]
+    public function termsTest(): Response
+    {
+        $termArray = $this->smstrSvc->getAllTerms();
+
+        return $this->render('terms.html.twig', ['terms' => $termArray]);
     }
 
     #[Route('/return', name: 'app_return')]
