@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Enum\VisitStatus;
+use App\Enum\Reason;
 use App\Repository\VisitRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -22,12 +22,16 @@ class Visit
     private ?User $user = null;
 
     #[ORM\Column]
-    #[Groups(['get_user', 'get_visit'])]
-    private ?\DateTime $date = null;
-
-    #[ORM\Column(enumType: VisitStatus::class)]
     #[Groups(['get_visit'])]
-    private ?VisitStatus $visitStatus = null;
+    private ?\DateTime $visitDate = null;
+
+    #[ORM\Column]
+    #[Groups(['get_user', 'get_visit'])]
+    private ?\DateTime $creationDate = null;
+
+    #[ORM\Column(enumType: Reason::class)]
+    #[Groups(['get_visit'])]
+    private ?Reason $reason = null;
 
     public function getId(): ?int
     {
@@ -46,26 +50,38 @@ class Visit
         return $this;
     }
 
-    public function getDate(): ?\DateTime
+    public function getVisitDate(): ?\DateTime
     {
-        return $this->date;
+        return $this->visitDate;
     }
 
-    public function setDate(\DateTime $date): static
+    public function setVisitDate(\DateTime $visitDate): static
     {
-        $this->date = $date;
+        $this->visitDate = $visitDate;
 
         return $this;
     }
 
-    public function getVisitStatus(): ?VisitStatus
+    public function getCreationDate(): ?\DateTime
     {
-        return $this->visitStatus;
+        return $this->creationDate;
     }
 
-    public function setVisitStatus(VisitStatus $visitStatus): static
+    public function setCreationDate(\DateTime $creationDate): static
     {
-        $this->visitStatus = $visitStatus;
+        $this->creationDate = $creationDate;
+
+        return $this;
+    }
+
+    public function getReason(): ?Reason
+    {
+        return $this->reason;
+    }
+
+    public function setReason(Reason $reason): static
+    {
+        $this->reason = $reason;
 
         return $this;
     }
