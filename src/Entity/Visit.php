@@ -97,12 +97,12 @@ class Visit
     public function setUserOrder(?UserOrder $userOrder): static
     {
         // unset the owning side of the relation if necessary
-        if (!$userOrder instanceof \App\Entity\UserOrder && $this->userOrder instanceof \App\Entity\UserOrder) {
+        if (!$userOrder instanceof UserOrder && $this->userOrder instanceof UserOrder) {
             $this->userOrder->setUserVisit(null);
         }
 
         // set the owning side of the relation if necessary
-        if ($userOrder instanceof \App\Entity\UserOrder && $userOrder->getUserVisit() !== $this) {
+        if ($userOrder instanceof UserOrder && $userOrder->getUserVisit() !== $this) {
             $userOrder->setUserVisit($this);
         }
 
