@@ -26,6 +26,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?string $username = null;
 
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $firstName = null;
+
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $lastName = null;
+
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $hawkmail = null;
+
     /**
      * @var list<string> The user roles
      */
@@ -198,6 +210,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
         if ($this->userOrders->removeElement($userOrder) && $userOrder->getUser() === $this) {
             $userOrder->setUser(null);
         }
+
+        return $this;
+    }
+
+    public function getFirstName(): ?string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(?string $firstName): static
+    {
+        $this->firstName = $firstName;
+
+        return $this;
+    }
+
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(?string $lastName): static
+    {
+        $this->lastName = $lastName;
+
+        return $this;
+    }
+
+    public function getHawkmail(): ?string
+    {
+        return $this->hawkmail;
+    }
+
+    public function setHawkmail(?string $hawkmail): static
+    {
+        $this->hawkmail = $hawkmail;
 
         return $this;
     }
