@@ -13,7 +13,7 @@ class Visit
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'visits')]
@@ -22,16 +22,19 @@ class Visit
     private ?User $user = null;
 
     #[ORM\Column]
-    #[Groups(['get_visit'])]
+    #[Groups(['get_visit', 'get_order'])]
     private ?\DateTime $visitDate = null;
 
     #[ORM\Column]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?\DateTime $creationDate = null;
 
     #[ORM\Column(enumType: Reason::class)]
-    #[Groups(['get_visit'])]
+    #[Groups(['get_visit', 'get_order'])]
     private ?Reason $reason = null;
+
+    #[ORM\OneToOne(mappedBy: 'userVisit', cascade: ['persist', 'remove'])]
+    private ?UserOrder $userOrder = null;
 
     public function getId(): ?int
     {
@@ -82,6 +85,28 @@ class Visit
     public function setReason(Reason $reason): static
     {
         $this->reason = $reason;
+
+        return $this;
+    }
+
+    public function getUserOrder(): ?UserOrder
+    {
+        return $this->userOrder;
+    }
+
+    public function setUserOrder(?UserOrder $userOrder): static
+    {
+        // unset the owning side of the relation if necessary
+        if (!$userOrder instanceof \App\Entity\UserOrder && $this->userOrder instanceof \App\Entity\UserOrder) {
+            $this->userOrder->setUserVisit(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($userOrder instanceof \App\Entity\UserOrder && $userOrder->getUserVisit() !== $this) {
+            $userOrder->setUserVisit($this);
+        }
+
+        $this->userOrder = $userOrder;
 
         return $this;
     }

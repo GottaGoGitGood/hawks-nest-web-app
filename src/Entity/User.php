@@ -19,11 +19,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?string $username = null;
 
     /**
@@ -47,9 +47,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     #[Groups(['get_user'])]
     private Collection $visits;
 
+    /**
+     * @var Collection<int, UserOrder>
+     */
+    #[ORM\OneToMany(targetEntity: UserOrder::class, mappedBy: 'user')]
+    private Collection $userOrders;
+
     public function __construct()
     {
         $this->visits = new ArrayCollection();
+        $this->userOrders = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -165,5 +172,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     public function __toString(): string
     {
         return (string) $this->username;
+    }
+
+    /**
+     * @return Collection<int, UserOrder>
+     */
+    public function getUserOrders(): Collection
+    {
+        return $this->userOrders;
+    }
+
+    public function addUserOrder(UserOrder $userOrder): static
+    {
+        if (!$this->userOrders->contains($userOrder)) {
+            $this->userOrders->add($userOrder);
+            $userOrder->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUserOrder(UserOrder $userOrder): static
+    {
+        // set the owning side to null (unless already changed)
+        if ($this->userOrders->removeElement($userOrder) && $userOrder->getUser() === $this) {
+            $userOrder->setUser(null);
+        }
+
+        return $this;
     }
 }
