@@ -15,20 +15,31 @@
     </ul>
   </aside>
 
-  <!-- ALL OF THIS is just filler info!!!! -->
   <main class="catalogMain">
 
+  <!--This is the  drop down for diet options -->
+  <div class="dietFilter">
+    <label for="diet" class="dietText">Dietary Restrictions</label>
+    <select id="diet" name="diet" class="dropdown dietRestrDropdown">
+      <option value ="all">None</option>
+      <option value ="vegetarian">Vegetarian</option>
+      <option value ="vegan">Vegan</option>
+      <option value ="halal">Halal</option>
+
+      </select>
+    </div>
 
 
-    <h2 style="text-align:center;">Inventory</h2>
+    <h1 style="text-align:center;">Inventory</h1>
 
 <!-- This is the grid-->
     <div class="productGrid">
 
       {% for item in items %}
       <div class="productCard">
-      <input type="checkbox" id="item1-toggle" class="desc-toggle">
-  <label for="item1-toggle" class="show-link"></label>
+
+      <input type="checkbox" id="item-{{ item.id }}-toggle" class="desc-toggle">
+  <label for="item-{{ item.id }}-toggle" class="show-link"></label>
 
   <p class="desc">{{item.description}}</p>
 
@@ -37,17 +48,25 @@
         <p>{{item.brand}}<br>
         Exp: {{item.expirationDate|date('m-d-y')}}<br>
         on hand: {{item.onHand}}<br>
-    <span style="color:red;">{{item.allergens}}</span>
+    <span style="color:#8b0000;">{{item.allergens}}</span>
+    <!-- This makes it an easier to see color-->
         </p>
-       <input type="checkbox" id="{{item.id}}" class="select-toggle" aria-label="Select Item 1">
-  <label for="item1-select" class="select-badge"></label>
-        </label>
-      </div>
+
+  <div class="itemCount">
+    <select id="option-{{ item.id }}"
+      name="option[{{ item.id}}]"
+      class="dropdown">
+        <option value="zero">0</option>
+        <option value="one">1</option>
+        <option value="two">2</option>
+        <option value="three">3</option>
+      </select>
+    </div>
+  </div>
       {% endfor %}
       <div class="productCard">
 
-  <input type="checkbox" id="item2-toggle" class="desc-toggle">
-  <label for="item2-toggle" class="show-link"></label>
+
 
     </div>
   </main>
