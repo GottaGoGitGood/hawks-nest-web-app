@@ -172,6 +172,18 @@ input {
     text-decoration-color: white;
 }
 
+/* Begin schedule visit style */
+
+/* Main page wrapper */
+.sv {
+    min-height: 100vh;
+    color: var(--font-color, #0f1a2a);
+    background: #f7f7f9;
+    font-family: var(--main-font, sans-serif);
+}
+
+/* Banner */
+
 .page-content {
     padding: 1rem;
     background: white;
@@ -232,6 +244,124 @@ input {
     text-shadow: 1px 1px 4px rgb(0, 0, 0, 0.8);
     font-size: 1.5rem;
 }
+
+/* Layout */
+.sv-wrap {
+    max-width: fit-content;
+    margin: 0 auto;
+    padding: 2rem;
+}
+.sv-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* wide form, narrow sidebar */
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Cards */
+.sv-card {
+    padding: 1.25rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgb(0, 0, 0, 0.1);
+}
+
+.sv-h2 {
+    margin-bottom: 0.75rem;
+    color: #0f1a2a;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.sv-side {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Text styles */
+.sv-muted {
+    margin-bottom: 1rem;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+/* Form */
+.sv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.sv-label-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
+.sv-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+.sv-line {
+    height: 1px;
+    margin: 1rem 0;
+    border: none;
+    background: #e6e6e6;
+}
+
+/* Buttons */
+.sv-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.sv-btn {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.sv-btn--primary {
+    color: white;
+    background: #1f7a5b;
+}
+.sv-btn--ghost {
+    color: #173256;
+    background: #eef2f7;
+}
+.sv-btn--primary:hover {
+    background-color: #176b4f;
+}
+.sv-btn--ghost:hover {
+    background-color: #dfe3eb;
+}
+
+/* Sidebar blocks */
+.sv-block {
+    padding: 0.75rem;
+    border: 1px solid #e6ebf3;
+    border-radius: 8px;
+    background: #f5f8fc;
+}
+
+/* Responsive for tablets/phones */
+@media (max-width: 1024px) {
+    .sv-grid {
+        grid-template-columns: 1fr; /* make grid single column */
+    }
+    .sv-row {
+        grid-template-columns: 1fr; /* stack form fields vertically */
+    }
+    .sv-wrap {
+        padding: 1rem; /* reduce side padding on small screens */
+    }
+}
+
+/* End schedule visit style */
 
 .donor-heading {
     margin: 1.5rem 0;
