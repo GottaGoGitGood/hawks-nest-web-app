@@ -668,6 +668,7 @@ a:hover,
     position: static;
     grid-row: 3;
     margin-top: 0;
+    box-sizing: border-box;
 }
 
 .dietRestrDropdown {
