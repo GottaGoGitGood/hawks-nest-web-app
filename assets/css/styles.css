@@ -133,6 +133,28 @@ input {
     font-size: 1rem;
 }
 
+/* This makes the login page look better */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 400px;
+    margin: 2rem auto;
+    padding-bottom: 50px;
+
+}
+
+.login-form label {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.login-form button {
+    margin-top: 0.5rem;
+}
+
+
+
 .site-footer {
     position: static;
     width: 100%;
