@@ -146,20 +146,20 @@ input {
     position: relative;
     display: inline-block;
     padding: 6px 12px;
-    color: #ffffff;
+    transition: all 100ms ease-in-out;
     text-decoration: underline;
-    background-image: linear-gradient(#ffffff, #ffffff);
+    color: #fff;
+    background-image: linear-gradient(#fff, #fff);
     background-repeat: no-repeat;
     background-position: 0% 100%;
     background-size: 100% 0;
-    transition: all 100ms ease-in-out;
 }
 
 .site-footer a:hover,
 .site-footer a:focus {
-    background-size: 100% 100%;
-    color: #002b5c;
     text-decoration: none;
+    color: #002b5c;
+    background-size: 100% 100%;
 }
 
 .footer-container {
@@ -683,8 +683,8 @@ a:hover,
 .site-footer {
     position: static;
     grid-row: 3;
-    margin-top: 0;
     box-sizing: border-box;
+    margin-top: 0;
 }
 
 .dietRestrDropdown {
