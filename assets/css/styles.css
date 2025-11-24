@@ -134,26 +134,85 @@ input {
 }
 
 /* This makes the login page look better */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 220px);
+    background: #f7f9fc;
+}
+
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
-    max-width: 400px;
-    margin: 2rem auto;
-    padding-bottom: 50px;
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem 2.3rem;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 6px 25px rgb(0, 0, 0, 0.06);
+    gap: 1.3rem;
+}
 
+.login-form h1 {
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #000;
+    font-size: 1.7rem;
+    font-weight: 500;
 }
 
 .login-form label {
-    font-weight: 600;
-    font-size: 1.2rem;
+    color: #414950;
+    font-size: 1rem;
+}
+
+.login-form input {
+    padding: 0.95rem 1rem;
+    border: 1px solid #cfd8e3;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.login-form input:focus {
+    border: 1px solid #000;
+    outline: none;
 }
 
 .login-form button {
-    margin-top: 0.5rem;
+    margin-top: 0.3rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    background: #002b5c;
+    font-size: 1.05rem;
+    font-weight: 600;
 }
 
+.login-form button:hover {
+    background: #004b8d;
+}
 
+/* Register button */
+.register-btn {
+    display: block;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: #002b5c;
+    border: 1.5px solid #1877f2;
+    border-radius: 30px;
+    background: white;
+    font-weight: 600;
+}
+
+.register-btn:hover {
+    transform: none;
+    background: #f0f6ff;
+}
 
 .site-footer {
     position: static;
