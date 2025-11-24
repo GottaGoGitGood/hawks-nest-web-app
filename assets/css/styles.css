@@ -49,45 +49,46 @@ input {
 }
 
 .optionsBox {
-    display: block;
-    flex: 0 0 28%;
-    padding: 25px 15px;
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 280px;
+    padding: 25px 25px;
     text-decoration: none;
     color: black;
     border: 2px solid black;
     border-radius: 10px;
-    background: white;
+    background: rgb(255, 255, 255, 0.55);
     box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
-}
-
-.optionsBox h2 {
-    margin-bottom: 10px;
+    font-size: 1.2rem;
     font-weight: 700;
+    backdrop-filter: blur(6px);
 }
 
-.optionsBox p {
-    margin: 0;
-    font-size: 1.25rem;
-}
-
-.optionsContainer {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    height: 50vh;
-    padding: 0 5%;
-    background-color: #f8f9fa;
-    gap: 1.5rem;
-}
 .optionsBox:hover {
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 8px 16px rgb(0, 0, 0, 0.2);
+}
+
+.optionsBox h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.optionsContainer {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -120px;
+    padding-bottom: 2rem;
+    gap: 2rem;
+}
+
+.frontpage-banner {
+    position: relative;
+    padding-bottom: 5rem;
 }
 
 * {
@@ -595,4 +596,11 @@ a:hover,
     position: static;
     grid-row: 3;
     margin-top: 0;
+}
+.frontpage-banner {
+    height: 360px;
+}
+
+.frontpage-banner::before {
+    height: 360px;
 }
