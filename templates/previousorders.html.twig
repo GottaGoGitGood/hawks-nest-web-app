@@ -11,135 +11,98 @@
             <p class="sv-subtitle">View past orders and check your visit eligibility.</p>
         </div>
     </header>
- <!-- Pantry Information Footer -->
-            <div class="sv-card" style="text-align: center;">
-                  <div style="margin-top: 1.5rem;"> 
-                    <!-- Using headerButtonBox class to match the 'Box' style requested -->
-                    <a href="{{ path('schedulevisit') }}" class="headerButtonBox" style="display: inline-block; min-width: 250px;"> 
-                        Schedule New Visit 
-                    </a> 
-              
-    <div class="sv-wrap">
-        <!-- Using sv-side class here to utilize the grid gap spacing for a vertical stack -->
-        <div class="sv-side" style="max-width: 900px; margin: 0 auto;"> 
-            
-            <!-- Visit Limit Tracker -->
-            <div class="limit-tracker">
-                <h2 class="tracker-title">Your Visit Status</h2>
-                <p class="tracker-desc">
-                    To ensure we can serve all visitors, visits are limited to once per week and four times per month.
-                    <br>
-                    <em>Check your remaining eligibility below:</em>
-                </p>
-                <div class="tracker-stats">
-                    <div class="stat-box">
-                        <span class="stat-label">This Week</span>
-                        <div class="stat-count">
-                            <span class="current">1</span> / <span class="max">1</span>
-                        </div>
-                        <span class="stat-status status-limit">Limit Reached</span>
-                    </div>
 
-                    <div class="stat-box">
-                        <span class="stat-label">November</span>
-                        <div class="stat-count">
-                            <span class="current">1</span> / <span class="max">4</span>
-                        </div>
-                        <span class="stat-status status-ok">3 Visits Left</span>
+    <div class="oh-card">
+        <div class="oh-schedule-wrapper"> 
+            <a href="{{ path('schedulevisit') }}" class="oh-schedule-cta"> 
+                Schedule New Visit 
+            </a> 
+        </div>
+    </div>
+           
+    <div class="oh-container"> 
+            
+        <div class="limit-tracker">
+            <h2 class="tracker-title">Your Visit Status</h2>
+            <p class="tracker-desc">
+                To ensure we can serve all visitors, visits are limited to once per week and four times per month.
+                <br>
+                <em>Check your remaining eligibility below:</em>
+            </p>
+            <div class="tracker-stats">
+                <div class="stat-box">
+                    <span class="stat-label">This Week</span>
+                    <div class="stat-count">
+                        <span class="current">1</span> / <span class="max">1</span>
                     </div>
+                    <span class="stat-status status-limit">Limit Reached</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">November</span>
+                    <div class="stat-count">
+                        <span class="current">1</span> / <span class="max">4</span>
+                    </div>
+                    <span class="stat-status status-ok">3 Visits Left</span>
+                </div>
+            </div>
+        </div>
+
+        <article class="oh-card">
+            <div class="oh-card-header-stack">
+                <div>
+                    <h2 class="sv-h2">Order #HN-5102</h2>
+                    <p class="sv-muted">Nov 14, 2025 • 2:30 PM</p>
+                </div>
+                
+                <div>
+                    <span class="stat-status status-ok">Completed</span>
                 </div>
             </div>
 
-           <style>
-    /* This forces the card content to stack vertically and center */
-    .sv-card {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+            <div class="sv-line"></div>
 
-    /* This overrides the previous left-right split layout */
-    .sv-row {
-        display: flex;
-        flex-direction: column; /* Stacks items top to bottom */
-        align-items: center;    /* Centers items horizontally */
-        width: 100%;
-        gap: 10px; /* Adds space between Title and Status */
-    }
+            <h3 class="sv-label-text">Items:</h3>
+            <ul>
+                <li>2x Canned Black Beans (15oz)</li>
+                <li>2x Canned Sweet Corn</li>
+                <li>1x Mixed Vegetable Soup</li>
+                <li>1x Boxed Macaroni & Cheese</li>
+            </ul>
+            
+            <div class="oh-card-actions">
+                <button class="oh-btn oh-btn--secondary">View Receipt</button>
+                <button class="oh-btn oh-btn--primary">Reorder Items</button>
+            </div>
+        </article>
 
-    /* Centered lists usually look better without bullets, 
-       or you can keep them if you prefer */
-    .sv-card ul {
-        list-style: none; 
-        padding: 0; 
-        margin: 1rem 0;
-    }
+        <article class="oh-card">
+            <div class="oh-card-header-stack">
+                <div>
+                    <h2 class="sv-h2">Order #HN-5101</h2>
+                    <p class="sv-muted">Nov 07, 2025 • 11:15 AM</p>
+                </div>
 
-    /* Centers the buttons */
-    .sv-actions {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-    }
-</style>
+                <div>
+                    <span class="stat-status status-ok">Pick-up Ready</span>
+                </div>
+            </div>
 
-<article class="sv-card">
-    <div class="sv-row">
-        <div>
-            <h2 class="sv-h2">Order #HN-5102</h2>
-            <p class="sv-muted">Nov 14, 2025 • 2:30 PM</p>
-        </div>
-        
-        <div>
-            <span class="stat-status status-ok">Completed</span>
-        </div>
+            <div class="sv-line"></div>
+
+            <h3 class="sv-label-text">Items:</h3>
+            <ul>
+                <li>1x Box Instant Oatmeal (Maple)</li>
+                <li>1x Pancake Mix</li>
+                <li>1x Shelf-Stable Almond Milk</li>
+                <li>2x Breakfast Cereal Bars</li>
+            </ul>
+
+            <div class="oh-card-actions">
+                <button class="oh-btn oh-btn--secondary">View Receipt</button>
+                <button class="oh-btn oh-btn--primary">Reorder Items</button>
+            </div>
+        </article>
     </div>
-
-    <div class="sv-line"></div>
-
-    <h3 class="sv-label-text">Items:</h3>
-    <ul>
-        <li>2x Canned Black Beans (15oz)</li>
-        <li>2x Canned Sweet Corn</li>
-        <li>1x Mixed Vegetable Soup</li>
-        <li>1x Boxed Macaroni & Cheese</li>
-    </ul>
-    
-    <div class="sv-actions">
-        <button class="sv-btn sv-btn--ghost">View Receipt</button>
-        <button class="sv-btn sv-btn--primary">Reorder Items</button>
-    </div>
-</article>
-
-<article class="sv-card">
-    <div class="sv-row">
-        <div>
-            <h2 class="sv-h2">Order #HN-5101</h2>
-            <p class="sv-muted">Nov 07, 2025 • 11:15 AM</p>
-        </div>
-
-        <div>
-             <span class="stat-status status-ok">Pick-up Ready</span>
-        </div>
-    </div>
-
-    <div class="sv-line"></div>
-
-    <h3 class="sv-label-text">Items:</h3>
-    <ul>
-        <li>1x Box Instant Oatmeal (Maple)</li>
-        <li>1x Pancake Mix</li>
-        <li>1x Shelf-Stable Almond Milk</li>
-        <li>2x Breakfast Cereal Bars</li>
-    </ul>
-
-    <div class="sv-actions">
-        <button class="sv-btn sv-btn--ghost">View Receipt</button>
-        <button class="sv-btn sv-btn--primary">Reorder Items</button>
-    </div>
-</article>
-  
 </section>
 {% endblock %}

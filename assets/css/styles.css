@@ -763,3 +763,110 @@ a:hover,
     
 }
 
+/* =========================================
+   PREVIOUS ORDERS PAGE STYLES
+   ========================================= */
+.oh-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Wrapper for the top Schedule button */
+.oh-schedule-wrapper {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+/* NEW BUTTON STYLE 1: The big "Schedule New Visit" button 
+   (i Copied visual styles from .headerButtonBox so it looks the same) 
+*/
+.oh-schedule-cta {
+    display: inline-block;
+    min-width: 250px;
+    padding: 0.25rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--font-color, #0f1a2a);
+    border: 2px solid black;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+.oh-schedule-cta:hover {
+    background-color: #f0f0f0;
+}
+
+/* NEW CARD STYLE: The main order card 
+   (i just Copied visual styles from .sv-card so it looks the same)
+*/
+.oh-card {
+    /* Layout */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Visuals (Shadows, Backgrounds) */
+    padding: 1.25rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgb(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem; /* added space between cards */
+}
+
+/* NEW ROW STYLE: Stacks the date and status vertically */
+.oh-card-header-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+/* NEW LIST STYLE: Removes bullets for the item list */
+.oh-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+/* NEW ACTION WRAPPER: Centers the bottom buttons */
+.oh-card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* NEW BUTTON STYLE 2: The card buttons (Receipt/Reorder) */
+.oh-btn {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none; /* Reset border */
+}
+
+.oh-btn--secondary {
+    /* Previously ghost */
+    color: #173256;
+    background: #eef2f7;
+}
+.oh-btn--secondary:hover {
+    background-color: #dfe3eb;
+}
+
+.oh-btn--primary {
+    /* Previously primary */
+    color: white;
+    background: #1f7a5b;
+}
+.oh-btn--primary:hover {
+    background-color: #176b4f;
+}
+/* =========================================
+   PREVIOUS ORDERS PAGE STYLES
+   ========================================= */
