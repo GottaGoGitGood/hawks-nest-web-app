@@ -35,6 +35,12 @@ class Inventory
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $expirationDate = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $diet = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $sku = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -120,6 +126,30 @@ class Inventory
     public function setExpirationDate(\DateTime $expirationDate): static
     {
         $this->expirationDate = $expirationDate;
+
+        return $this;
+    }
+
+    public function getDiet(): ?string
+    {
+        return $this->diet;
+    }
+
+    public function setDiet(?string $diet): static
+    {
+        $this->diet = $diet;
+
+        return $this;
+    }
+
+    public function getSku(): ?string
+    {
+        return $this->sku;
+    }
+
+    public function setSku(?string $sku): static
+    {
+        $this->sku = $sku;
 
         return $this;
     }
