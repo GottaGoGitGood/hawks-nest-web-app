@@ -670,20 +670,19 @@ a:hover,
     margin-top: 0;
 }
 
- HEAD
-.dietRestrDropdown {
+head .dietRestrDropdown {
     width: 250px;
 }
 
 /* --- VISIT LIMIT TRACKER STYLES --- */
 
 .limit-tracker {
-    background: #f0f7ff; /* Very light blue background */
+    margin-bottom: 10px;
+    padding: 25px;
+    text-align: center;
     border: 2px solid #002b5c; /* Blue border to match branding */
     border-radius: 10px;
-    padding: 25px;
-    margin-bottom: 10px;
-    text-align: center;
+    background: #f0f7ff; /* Very light blue background */
     box-shadow: 0 4px 8px rgb(0, 0, 0, 0.05);
 }
 
@@ -695,43 +694,43 @@ a:hover,
 }
 
 .tracker-desc {
-    font-size: 1rem;
-    color: #444;
     margin-bottom: 20px;
+    color: #444;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
 .tracker-stats {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
-    flex-wrap: wrap;
 }
 
 .stat-box {
-    background: white;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 15px 25px;
-    min-width: 140px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 140px;
+    padding: 15px 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
 }
 
 .stat-label {
-    font-size: 0.85rem;
-    text-transform: uppercase;
     letter-spacing: 1px;
+    text-transform: uppercase;
     color: #666;
+    font-size: 0.85rem;
     font-weight: bold;
 }
 
 .stat-count {
+    margin: 5px 0;
+    color: #002b5c;
     font-size: 2rem;
     font-weight: 800;
-    color: #002b5c;
-    margin: 5px 0;
 }
 
 .stat-count .max {
@@ -760,7 +759,6 @@ a:hover,
     .stat-box {
         width: 100%;
     }
-    
 }
 
 /* =========================================
@@ -773,8 +771,8 @@ a:hover,
 
 /* Wrapper for the top Schedule button */
 .oh-schedule-wrapper {
-    text-align: center;
     margin-top: 1.5rem;
+    text-align: center;
 }
 
 /* NEW BUTTON STYLE 1: The big "Schedule New Visit" button 
@@ -803,18 +801,18 @@ a:hover,
    (i just Copied visual styles from .sv-card so it looks the same)
 */
 .oh-card {
-    /* Layout */
-    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    
+    margin-bottom: 1.5rem; /* added space between cards */
+
     /* Visuals (Shadows, Backgrounds) */
     padding: 1.25rem;
+    /* Layout */
+    text-align: center;
     border-radius: 10px;
     background: white;
     box-shadow: 0 3px 12px rgb(0, 0, 0, 0.1);
-    margin-bottom: 1.5rem; /* added space between cards */
 }
 
 /* NEW ROW STYLE: Stacks the date and status vertically */
@@ -828,9 +826,9 @@ a:hover,
 
 /* NEW LIST STYLE: Removes bullets for the item list */
 .oh-card ul {
-    list-style: none;
-    padding: 0;
     margin: 1rem 0;
+    padding: 0;
+    list-style: none;
 }
 
 /* NEW ACTION WRAPPER: Centers the bottom buttons */
@@ -845,9 +843,9 @@ a:hover,
 .oh-btn {
     padding: 0.6rem 1rem;
     cursor: pointer;
+    border: none; /* Reset border */
     border-radius: 8px;
     font-weight: 600;
-    border: none; /* Reset border */
 }
 
 .oh-btn--secondary {

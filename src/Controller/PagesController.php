@@ -91,5 +91,4 @@ final class PagesController extends AbstractController
     {
         return $this->render('previousorders.html.twig');
     }
-    
 }
