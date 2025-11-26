@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\OrderStatus;
 use App\Repository\UserOrderRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
@@ -32,6 +34,18 @@ class UserOrder
     #[ORM\Column]
     #[Groups(['get_order'])]
     private ?\DateTime $creationDate = null;
+
+    /**
+     * @var Collection<int, OrderLineItem>
+     */
+    #[ORM\OneToMany(targetEntity: OrderLineItem::class, mappedBy: 'userOrder')]
+    #[Groups(['get_order'])]
+    private Collection $orderLineItems;
+
+    public function __construct()
+    {
+        $this->orderLineItems = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -82,6 +96,34 @@ class UserOrder
     public function setCreationDate(\DateTime $creationDate): static
     {
         $this->creationDate = $creationDate;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, OrderLineItem>
+     */
+    public function getOrderLineItems(): Collection
+    {
+        return $this->orderLineItems;
+    }
+
+    public function addOrderLineItem(OrderLineItem $orderLineItem): static
+    {
+        if (!$this->orderLineItems->contains($orderLineItem)) {
+            $this->orderLineItems->add($orderLineItem);
+            $orderLineItem->setUserOrder($this);
+        }
+
+        return $this;
+    }
+
+    public function removeOrderLineItem(OrderLineItem $orderLineItem): static
+    {
+        // set the owning side to null (unless already changed)
+        if ($this->orderLineItems->removeElement($orderLineItem) && $orderLineItem->getUserOrder() === $this) {
+            $orderLineItem->setUserOrder(null);
+        }
 
         return $this;
     }

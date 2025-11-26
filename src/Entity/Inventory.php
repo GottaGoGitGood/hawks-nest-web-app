@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\InventoryRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: InventoryRepository::class)]
 class Inventory
@@ -15,30 +16,39 @@ class Inventory
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['get_order'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['get_order'])]
     private ?string $brand = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['get_order'])]
     private ?string $category = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['get_order'])]
     private ?string $description = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['get_order'])]
     private ?string $allergens = null;
 
     #[ORM\Column]
+    #[Groups(['get_order'])]
     private ?int $onHand = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Groups(['get_order'])]
     private ?\DateTime $expirationDate = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['get_order'])]
     private ?string $diet = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['get_order'])]
     private ?string $sku = null;
 
     public function getId(): ?int
