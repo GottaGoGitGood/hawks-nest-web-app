@@ -55,10 +55,10 @@ input {
     min-width: 320px;
     padding: 32px 40px;
     transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
     text-decoration: none;
-    color: #000;
+    color: black;
     border: none;
     border-radius: 14px;
     background: rgb(255, 255, 255, 0.92);
@@ -76,7 +76,7 @@ input {
 
 .optionsBox h2 {
     margin: 0;
-    color: #000;
+    color: black;
     font-size: 1.5rem;
     font-weight: 700;
 }
