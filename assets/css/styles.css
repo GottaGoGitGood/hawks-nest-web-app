@@ -50,8 +50,6 @@ input {
 
 .optionsBox {
     /* This makes it so that the boxes don't change height */
-    width: 400px;
-    height: 140px;
     text-align: center;
     border: 2px solid black;
     border-radius: 10px;
