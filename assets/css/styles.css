@@ -75,11 +75,11 @@ input {
 }
 
 .headerText {
-    letter-spacing: 0.5px;
     display: flex;
-    gap: 1rem;
+    letter-spacing: 0.5px;
     font-size: 1.5rem;
     font-weight: 700;
+    gap: 1rem;
 }
 
 .headerBackground {
