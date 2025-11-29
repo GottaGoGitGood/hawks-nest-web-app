@@ -62,9 +62,15 @@ final class ApiVisitController extends AbstractController
             return $this->json(['error' => 'Invalid date format'], 400);
         }
 
+        $data = json_decode($request->getContent(), true);
+
+        $note = $data['note'];
+
         $visit->setVisitDate($date);
         $visit->setCreationDate(new \DateTime());
         $visit->setReason(Reason::PickUpAnExistingOrder);
+        $visit->setOpen(true);
+        $visit->setNote($note);
 
         $this->entityManager->persist($visit);
         $this->entityManager->flush();
@@ -101,8 +107,21 @@ final class ApiVisitController extends AbstractController
         } catch (\Exception $e) {
             return $this->json(['error' => $e->getMessage()], 400);
         }
+        try {
+            $date = new \DateTime($data['date']);
+        } catch (\Exception) {
+            return $this->json(['error' => 'Invalid date format'], 400);
+        }
 
+        $openValidation = strtolower($data['open'] ?? '');
+        if (!in_array($openValidation, ['true', 'false'], true)) {
+            return $this->json(['error' => 'open must be true or false'], 400);
+        }
+        $open = 'true' === $openValidation;
+
+        $visit->setVisitDate($date);
         $visit->setReason($reason);
+        $visit->setOpen($open);
         $this->entityManager->flush();
 
         return $this->json(

@@ -36,6 +36,14 @@ class Visit
     #[ORM\OneToOne(mappedBy: 'userVisit', cascade: ['persist', 'remove'])]
     private ?UserOrder $userOrder = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['get_visit'])]
+    private ?string $note = null;
+
+    #[ORM\Column]
+    #[Groups(['get_visit'])]
+    private ?bool $open = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -107,6 +115,30 @@ class Visit
         }
 
         $this->userOrder = $userOrder;
+
+        return $this;
+    }
+
+    public function getNote(): ?string
+    {
+        return $this->note;
+    }
+
+    public function setNote(string $note): static
+    {
+        $this->note = $note;
+
+        return $this;
+    }
+
+    public function getOpen(): ?bool
+    {
+        return $this->open;
+    }
+
+    public function setOpen(bool $open): static
+    {
+        $this->open = $open;
 
         return $this;
     }
