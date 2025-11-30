@@ -39,6 +39,7 @@ final class PagesController extends AbstractController
         return $this->render('placeorders.html.twig', [
             'categories' => $this->getCategories(),
             'items' => $this->entityManager->getRepository(Inventory::class)->findBy(['category' => $category]),
+             'currentCategory' => $this->getCategories()[$category] ?? ucfirst($category),
         ]);
     }
 
