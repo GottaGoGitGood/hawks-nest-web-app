@@ -104,9 +104,11 @@ input {
 }
 
 .headerText {
+    display: flex;
     letter-spacing: 0.5px;
     font-size: 1.5rem;
     font-weight: 700;
+    gap: 1rem;
 }
 
 .headerBackground {
@@ -148,7 +150,7 @@ input {
     display: flex;
     flex-direction: column;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
 }
 
 .footer-left {
@@ -172,7 +174,23 @@ input {
 }
 
 .site-footer a {
-    color: white;
+    position: relative;
+    display: inline-block;
+    padding: 6px 12px;
+    transition: all 100ms ease-in-out;
+    text-decoration: underline;
+    color: #fff;
+    background-image: linear-gradient(#fff, #fff);
+    background-repeat: no-repeat;
+    background-position: 0% 100%;
+    background-size: 100% 0;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+    text-decoration: none;
+    color: #002b5c;
+    background-size: 100% 100%;
 }
 
 .footer-container {
@@ -698,6 +716,7 @@ a:hover,
 .site-footer {
     position: static;
     grid-row: 3;
+    box-sizing: border-box;
     margin-top: 0;
 }
 

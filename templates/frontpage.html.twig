@@ -26,9 +26,19 @@
 </a>
 
   <!-- Square 2 (Middle) -->
-<a href="{{ path('app_placeOrders') }}" class="optionsBox">
-  <h2>Place an Order</h2>
-</a>
+<div class="optionsBox">
+  {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+    <h2>Place an Order</h2>
+  {% else %}
+    <h2>Register</h2>
+    <p>Register to place an order</p>
+    <a href="{{ path('app_login') }}" class="button">Register</a>
+    <!-- This makes it so that if the user is not logged in,
+    they can only see the register button, and need to log in
+    before they place an order-->
+
+  {% endif %}
+</div>
 
   <!-- Square 3 (Right) -->
 <a href="{{ path('app_learn') }}" class="optionsBox">

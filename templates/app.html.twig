@@ -12,93 +12,91 @@
 </head>
 <body>
 
-<!-- Header Bar -->
-<div class="headerBackground">
-    <div class="headerBar">
-        <div>
-            <img
-                src="{{ asset('images/hfc-futuredriven-white.svg') }}"
-                alt="Henry Ford College – Future Driven"
-                style="height: 110px">
-        </div>
-        <div class="headerLinks">
-            <div class="headerText">
-                <div>
-                    <a href="{{ path('app_frontpage') }}" class="headerButtonBox">Hawks' Nest</a>
-                </div>
+    <!-- Header Bar -->
+    <div class="headerBackground">
+        <div class="headerBar">
+            <div>
+                <img
+                    src="{{ asset('images/hfc-futuredriven-white.svg') }}"
+                    alt="Henry Ford College – Future Driven"
+                    style="height: 110px">
             </div>
-            <div class="headerText">
-                <div>
-                    {% if is_granted('ROLE_STUWRK') %}
-                        <a href="{{ path('admin') }}">Admin</a>
+
+            <div class="headerLinks">
+                <div class="headerText">
+                    <div>
+                        <a href="{{ path('app_frontpage') }}" class="headerButtonBox">Hawks' Nest</a>
+                    </div>
+                </div>
+
+                <div class="headerText">
+                    <div>
+                        {% if is_granted('ROLE_STUWRK') %}
+                            <a href="{{ path('admin') }}" class="headerButtonBox">Admin</a>
                         </div>
                         <div>
-                            <a href="{{ path('app_logout') }}">Logout</a>
-                    {% else %}
-                        <a href="{{ path('app_login') }}" class="headerButtonBox">Login</a>
-                    {% endif %}
+                            <a href="{{ path('app_logout') }}" class="headerButtonBox">Logout</a>
+                        {% else %}
+                            <a href="{{ path('app_login') }}" class="headerButtonBox">Login</a>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
     <main>
-    {% for label, messages in app.flashes(['error', 'warning', 'notice']) %}
-        {% for message in messages %}
-            <div class="flash-message flash-{{ label }}">
-            {{ message }}
-            </div>
+        {% for label, messages in app.flashes(['error', 'warning', 'notice']) %}
+            {% for message in messages %}
+                <div class="flash-message flash-{{ label }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
         {% endfor %}
-    {% endfor %}
-    {% block body %}{% endblock %}
+        {% block body %}{% endblock %}
     </main>
+
 </body>
 
 <footer class="site-footer">
-<div class="footer-container">
-<div class="footer-left">
+    <div class="footer-container">
 
-
-<img
-class = "footer-logo"
-            src="{{ asset('images/hfc-futuredriven-white.svg') }}"
-            alt="Henry Ford College – Future Driven"
->
-
-
-</div>
-
-    <div class="footer-middle">
-<p>
-Henry Ford College<br>
-        5101 Evergreen Rd.<br>
-        Dearborn, MI 48128
-        <br>
-        <br>
-        313-317-6529<br>
-        hawksnest@hawkmail.hfcc.edu<br>
-</p>
-</div>
-
-    <div class="footer-right">
-<p>
-<a href="https://www.hfcc.edu/map"style =>Campus Map</a>
-<br>
-<a href="https://www.hfcc.edu/directory"style = >Contact Us</a>
-</p>
-    </div>
+        <div class="footer-left">
+            <img
+                class="footer-logo"
+                src="{{ asset('images/hfc-futuredriven-white.svg') }}"
+                alt="Henry Ford College – Future Driven"
+            >
         </div>
 
-  <div class="footer-bottom">
-<p>
-<a href="https://www.hfcc.edu/copyright"style = >Copyright ©2025</a>
+        <div class="footer-middle">
+            <p>
+                Henry Ford College<br>
+                5101 Evergreen Rd.<br>
+                Dearborn, MI 48128
+                <br><br>
+                313-317-6529<br>
+                hawksnest@hawkmail.hfcc.edu<br>
+            </p>
+        </div>
 
- Henry Ford College All rights reserved.
- <a href="https://www.hfcc.edu/about-us/privacy"style = >Privacy Policy</a>
- <a href="https://my.hfcc.edu/aup"style = >Terms of Use</a>
-</p>
-</div>
+        <div class="footer-right">
+            <p>
+                <a href="https://www.hfcc.edu/map">Campus Map</a>
+                <br>
+                <a href="https://www.hfcc.edu/directory">Contact Us</a>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            <a href="https://www.hfcc.edu/copyright">Copyright ©2025</a>
+            Henry Ford College All rights reserved.
+            <a href="https://www.hfcc.edu/about-us/privacy">Privacy Policy</a>
+            <a href="https://my.hfcc.edu/aup">Terms of Use</a>
+        </p>
+    </div>
 </footer>
 </html>
-
