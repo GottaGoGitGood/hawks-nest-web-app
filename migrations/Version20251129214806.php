@@ -14,7 +14,7 @@ final class Version20251129214806 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Updates visit entity to add note and open properties';
     }
 
     public function up(Schema $schema): void

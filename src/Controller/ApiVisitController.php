@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Visit;
 use App\Enum\Reason;
+use App\Repository\VisitRepository;
 use App\Service\AuthorizationService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,10 +17,11 @@ final class ApiVisitController extends AbstractController
     public function __construct(
         private readonly AuthorizationService $authService,
         private readonly EntityManagerInterface $entityManager,
+        private readonly VisitRepository $visitRepo,
     ) {
     }
 
-    #[Route('/api/visit/{visit}', name: 'get_visit', methods: ['GET'])]
+    #[Route('/api/visit/{visit}', name: 'get_visit', methods: ['GET'], requirements: ['visit' => '\d+'])]
     public function getVisit(Visit $visit): JsonResponse
     {
         $result = $this->authService->authorizeUser();
@@ -133,6 +135,31 @@ final class ApiVisitController extends AbstractController
             context: [
                 'groups' => 'get_visit',
             ]
+        );
+    }
+
+    #[Route('/api/visit/all-visits', name: 'all_visits', methods: ['GET'])]
+    public function openVisits(): JsonResponse
+    {
+        $result = $this->authService->authorizeUser();
+        if (isset($result['error'])) {
+            return $this->json(['error' => $result['error']], 401);
+        }
+
+        $user = $result['user'];
+
+        $roles = $user->getRoles();
+        $isAuthorized = in_array('ROLE_ADMIN', $roles, true);
+
+        if (!$isAuthorized) {
+            return $this->json(['error' => 'Access denied'], 403);
+        }
+
+        $visits = $this->visitRepo->findOpenVisits();
+
+        return $this->json(
+            data: ['visits' => $visits],
+            context: ['groups' => 'get_visit']
         );
     }
 }
