@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Inventory;
+use App\Entity\OrderLineItem;
 use App\Entity\User;
 use App\Entity\Visit;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
@@ -34,6 +35,7 @@ class DashboardController extends AbstractDashboardController
         if ($this->isGranted('ROLE_STUWRK')) {
             yield MenuItem::linkToCrud('Visit', 'fas fa-user-clock', Visit::class);
             yield MenuItem::linkToCrud('Inventory', 'fas fa-warehouse', Inventory::class);
+            yield MenuItem::linkToCrud('Order Line Item', 'fas fa-boxes', OrderLineItem::class);
         }
         if ($this->isGranted('ROLE_SUPERVISOR')) {
             yield MenuItem::linkToCrud('User', 'fas fa-user', User::class);

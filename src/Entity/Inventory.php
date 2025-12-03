@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: InventoryRepository::class)]
-class Inventory
+class Inventory implements \Stringable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -162,5 +162,11 @@ class Inventory
         $this->sku = $sku;
 
         return $this;
+    }
+
+    public function __toString(): string
+    {
+        // You can change this to whatever you want shown when it's used as a string
+        return $this->name ?? '';
     }
 }
