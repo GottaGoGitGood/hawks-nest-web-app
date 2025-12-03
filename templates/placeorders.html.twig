@@ -32,6 +32,12 @@
 
     <h1 style="text-align:center;">Inventory</h1>
 
+    {% if currentCategory is defined %}
+    <h2 style ="text-align: center; margin-bottom: 1rem;">
+    {{ currentCategory }}
+    </h2>
+  {% endif %}
+
 <!-- This is the grid-->
     <div class="productGrid">
 
