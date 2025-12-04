@@ -167,6 +167,6 @@ class Inventory implements \Stringable
     public function __toString(): string
     {
         // You can change this to whatever you want shown when it's used as a string
-        return $this->name ?? '';
+        return (string) ($this->name ?? $this->id);
     }
 }
