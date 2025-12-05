@@ -691,3 +691,39 @@ a:hover,
 .dietRestrDropdown {
     width: 250px;
 }
+
+/* Begin register page style (in addition to login page' existing classes) */
+.agree-terms {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    gap: 0.4rem;
+}
+
+/* show/hide inside the input */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-control {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.95rem 2.5rem 0.95rem 1rem;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    cursor: pointer;
+    transform: translateY(-50%);
+    opacity: 0.85;
+    color: #004b8d;
+    font-size: 1rem;
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+/* End register page style */
