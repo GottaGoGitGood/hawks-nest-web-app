@@ -38,7 +38,7 @@ class UserOrder
     /**
      * @var Collection<int, OrderLineItem>
      */
-    #[ORM\OneToMany(targetEntity: OrderLineItem::class, mappedBy: 'userOrder')]
+    #[ORM\OneToMany(targetEntity: OrderLineItem::class, mappedBy: 'userOrder', orphanRemoval: true, cascade: ['persist', 'remove'])]
     #[Groups(['get_order'])]
     private Collection $orderLineItems;
 

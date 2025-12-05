@@ -3,10 +3,17 @@
 {% block title %}Place Order{% endblock %}
 
 {% block body %}
+
+
+
 <!-- Categories go here -->
 <div class="catalogLayout">
 
   <aside class="catalogSidebar">
+
+  <h2>Cart (placeholder)</h2>
+  {{dump(cart)}}
+
     <h2>Categories</h2>
     <ul class="categoryList">
     {% for key, category in categories %}
@@ -57,24 +64,10 @@
     <span style="color:#8b0000;">{{item.allergens}}</span>
     <!-- This makes it an easier to see color-->
         </p>
-
-  <div class="itemCount">
-    <select id="option-{{ item.id }}"
-      name="option[{{ item.id}}]"
-      class="dropdown">
-        <option value="zero">0</option>
-        <option value="one">1</option>
-        <option value="two">2</option>
-        <option value="three">3</option>
-      </select>
-    </div>
+<a href="{{path('app_addOrder', {'id': item.id})}}">add to cart</a>
   </div>
       {% endfor %}
-      <div class="productCard">
-
-
-
-    </div>
+    <a href="{{path('app_finishOrder')}}">Place Order</a>
   </main>
 </div>
 {% endblock %}
