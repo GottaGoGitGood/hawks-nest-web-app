@@ -49,28 +49,58 @@ input {
 }
 
 .optionsBox {
-    text-align: center;
-    border: 2px solid black;
-    border-radius: 10px;
-    background: white;
-    box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 320px;
+    padding: 32px 40px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    text-decoration: none;
+    color: black;
+    border: none;
+    border-radius: 14px;
+    background: rgb(255, 255, 255, 0.92);
+    box-shadow: 0 8px 20px rgb(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+}
+
+.optionsBox:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 6px 18px rgb(0, 0, 0, 0.12);
+}
+.optionsBox:hover h2 {
+    color: #036;
 }
 
 .optionsBox h2 {
+    margin: 0;
+    color: black;
+    font-size: 1.5rem;
     font-weight: 700;
 }
 
-.optionsBox p {
-    font-size: 1.25rem;
-}
-
 .optionsContainer {
+    position: relative;
+    z-index: 50;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 50vh;
-    padding: 0 5%;
-    background-color: #f8f9fa;
+    justify-content: center;
+    margin-top: -77px;
+    padding-bottom: 2rem;
+    gap: 2rem;
+}
+
+.frontpage-banner {
+    position: relative;
+    padding-bottom: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 .headerText {
@@ -574,7 +604,9 @@ a:hover,
     width: 90%;
     max-width: none;
     margin: 2rem auto;
+    margin-top: -5px;
     padding: 2rem 3rem;
+    padding-top: 10px;
     border: 1px solid #d1d5db;
     border-radius: 10px;
     background-color: #f9fafb;
@@ -767,6 +799,14 @@ a:hover,
     grid-row: 3;
     box-sizing: border-box;
     margin-top: 0;
+}
+
+.frontpage-banner {
+    height: 360px;
+}
+
+.frontpage-banner::before {
+    height: 360px;
 }
 
 .dietRestrDropdown {
