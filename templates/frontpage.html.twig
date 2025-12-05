@@ -26,19 +26,18 @@
 </a>
 
   <!-- Square 2 (Middle) -->
-<div class="optionsBox">
-  {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+  <!-- Middle box when logged in -->
+  <a href="{{ path('app_placeOrders') }}" class="optionsBox">
     <h2>Place an Order</h2>
-  {% else %}
+  </a>
+{% else %}
+  <!-- Middle box when logged out -->
+  <a href="{{ path('app_register') }}" class="optionsBox">
     <h2>Register</h2>
-    <p>Register to place an order</p>
-    <a href="{{ path('app_login') }}" class="button">Register</a>
-    <!-- This makes it so that if the user is not logged in,
-    they can only see the register button, and need to log in
-    before they place an order-->
+  </a>
+{% endif %}
 
-  {% endif %}
-</div>
 
   <!-- Square 3 (Right) -->
 <a href="{{ path('app_learn') }}" class="optionsBox">
