@@ -1,0 +1,17 @@
+meta {
+  name: Order Progress
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{hostname}}/api/order/1/progress
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "date": "2025-11-16T23:19:41-04:00"
+  }
+}

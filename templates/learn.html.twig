@@ -1,0 +1,154 @@
+{% extends 'app.html.twig' %}
+
+{% block title %}Hawks Nest{% endblock %}
+
+{% block body %}
+
+ <!-- Banner -->
+<header class="sv-banner" aria-label="Hawks’ Nest pantry banner">
+<div class="sv-banner__content">
+<h1 class="sv-title">Welcome to the Hawk's Nest</h1>
+<p class="sv-subtitle">The Hawks’ Nest provides non-perishable food and personal items to hundreds of students.
+We are here for you!</p>
+</div>
+</header>
+
+<section class="donor-heading">
+  <h2>Thank You, Donors</h2>
+  <p class="donor-accent">Thanks to our generous donors, since the Hawks' Nest opened, we've been an active presence:</p>
+</section>
+
+<div class="page-content">
+  <!-- top cards section -->
+  <section class="top-cards">
+    <div class="card">
+      <h2>Students Helped</h2>
+      <p>700+ students</p>
+    </div>
+
+    <div class="card">
+      <h2>Food Donated</h2>
+      <p>20,000 lbs</p>
+    </div>
+
+    <div class="card">
+      <h2>Personal Care Items</h2>
+      <p>3,700 items</p>
+    </div>
+
+    <div class="card">
+      <h2>Reusable Bags</h2>
+      <p>400 bags</p>
+    </div>
+  </section>
+
+<!-- Students and Donors sections -->
+  <section class="tab-section">
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="students">Students</button>
+      <button class="tab-btn" data-tab="donors">Donors</button>
+    </div>
+
+    <div class="tab-content" id="students">
+      <h1 class="headerText">Students: How you can receive help</h1>
+      <p>
+        If you need food assistance, please visit the Hawks' Nest in the ASCC building.
+        The Hawks' Nest works on the honor system; you are not required to document need.
+        If you are a first-time visitor, please bring with you:
+      </p>
+
+      <ul>
+        <li>Your HFC student ID card</li>
+        <li>
+          A copy of your
+          <a href="https://my.hfcc.edu">current semester academic schedule</a>
+          (must be enrolled in at least one credit hour during the current semester).
+          This can be on paper or your mobile device.
+        </li>
+      </ul>
+
+      <p>
+        Once you complete an intake form, you will be registered for the academic year and
+        can get food and personal care items up to twice a month
+        (visits cannot be in the same week).
+      </p>
+    </div>
+
+    <div class="tab-content" id="donors" style="display:none;">
+      <h1 class="headerText">Donors: How you can help students</h1>
+      <p>
+        We rely on your donations to run the Hawks' Nest! All donations go directly
+        to help students. Please consider making a personal donation of food
+        or funds, or hosting a food drive and donating the proceeds to the Hawks' Nest.
+      </p>
+
+      <div><strong>We Need:</strong></div>
+      <ul>
+        <li>Non-perishable food items (we cannot accept expired food items)</li>
+        <li>Toiletries</li>
+        <li>Reusable canvas bags</li>
+      </ul>
+      <p>Donations can also be dropped off at any time during Hawks' Nest regular business hours,
+      or you can contact us by phone or email to arrange a pickup.
+      For more information
+      <a href="https://www.hfcc.edu/student-services/hawks-nest/donate">what
+      the Hawks' Nest needs and how to donate, check out our donation guide.</a>
+      </p>
+    </div>
+  </section>
+
+</div>
+
+
+<section class="resource-box">
+  <h3>Local Pantry Resources</h3>
+  <p><strong>These are general community resources.</strong> Some information may not be up to date. Please call ahead before visiting.</p>
+
+  <div class="resource-item">
+    <h4>Aunt Bertha</h4>
+    <a href="https://www.auntbertha.com" target="_blank">www.auntbertha.com</a>
+    <p>Search for free or reduced cost services like medical care, food, job training, and more.</p>
+  </div>
+
+  <div class="resource-item">
+    <h4>Gleaners Community Food Bank</h4>
+    <a href="https://www.gcfb.org/community-distribution-sites/" target="_blank">gcfb.org/community-distribution-sites</a>
+    <p>In response to the COVID-19 outbreak, Gleaners has expanded food distribution locations across Wayne, Oakland, Macomb, Livingston, and Monroe counties. Visit their website for a map to find the food distribution location closest to you.</p>
+  </div>
+
+  <div class="resource-item">
+    <h4>Food Pantry Locator</h4>
+    <a href="http://pantrynet.org/" target="_blank">pantrynet.org</a>
+  </div>
+
+  <div class="resource-item">
+    <h4>CALL 2-1-1</h4>
+    <p>To speak to an operator for emergency food assistance, call <strong>2-1-1</strong>. If you are unable to reach Michigan 2-1-1 by dialing directly, call the statewide toll-free number: <strong>1-844-875-9211</strong>.</p>
+  </div>
+</section>
+
+</section>
+
+<!-- java for tabs and scroll  -->
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const tabId = btn.dataset.tab;
+      document.querySelectorAll('.tab-content').forEach(tc => {
+        tc.style.display = (tc.id === tabId) ? 'block' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+{% endblock %}

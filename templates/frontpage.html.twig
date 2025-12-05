@@ -15,7 +15,6 @@
 
 <div class="optionsContainer">
 
-
 <!--These are the 3 boxes that we are going to use-->
 <!-- Square 1 (Left) -->
 <div class="optionsBox">
@@ -25,15 +24,25 @@
 
   <!-- Square 2 (Middle) -->
 <div class="optionsBox">
-  <h2>Place an Order</h2>
-  <p>Pickup orders at Building F</p>
+  {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+    <h2>Place an Order</h2>
+  {% else %}
+    <h2>Register</h2>
+    <p>Register to place an order</p>
+    <a href="{{ path('app_login') }}" class="button">Register</a>
+    <!-- This makes it so that if the user is not logged in,
+    they can only see the register button, and need to log in
+    before they place an order-->
+
+  {% endif %}
 </div>
 
   <!-- Square 3 (Right) -->
 <div class="optionsBox">
   <h2>Learn How to Help</h2>
-  <p>Get information on how to donate</p>
+  <a href="{{ path('app_learn') }}" class="button">Learn More</a>
 </div>
+
 
 
 

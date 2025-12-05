@@ -10,6 +10,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 
+#[IsGranted('ROLE_STUWRK')]
 class VisitCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

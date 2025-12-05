@@ -6,23 +6,37 @@ use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_USERNAME', fields: ['username'])]
+#[UniqueEntity(fields: ['username'], message: 'There is already an account with this username')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface, \Stringable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Groups(['get_user', 'get_visit'])]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
     private ?string $username = null;
+
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $firstName = null;
+
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $lastName = null;
+
+    #[ORM\Column(length: 255)]
+    #[Groups(['get_user', 'get_visit', 'get_order'])]
+    private ?string $hawkmail = null;
 
     /**
      * @var list<string> The user roles
@@ -45,9 +59,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     #[Groups(['get_user'])]
     private Collection $visits;
 
+    /**
+     * @var Collection<int, UserOrder>
+     */
+    #[ORM\OneToMany(targetEntity: UserOrder::class, mappedBy: 'user')]
+    private Collection $userOrders;
+
     public function __construct()
     {
         $this->visits = new ArrayCollection();
+        $this->userOrders = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -163,5 +184,69 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
     public function __toString(): string
     {
         return (string) $this->username;
+    }
+
+    /**
+     * @return Collection<int, UserOrder>
+     */
+    public function getUserOrders(): Collection
+    {
+        return $this->userOrders;
+    }
+
+    public function addUserOrder(UserOrder $userOrder): static
+    {
+        if (!$this->userOrders->contains($userOrder)) {
+            $this->userOrders->add($userOrder);
+            $userOrder->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUserOrder(UserOrder $userOrder): static
+    {
+        // set the owning side to null (unless already changed)
+        if ($this->userOrders->removeElement($userOrder) && $userOrder->getUser() === $this) {
+            $userOrder->setUser(null);
+        }
+
+        return $this;
+    }
+
+    public function getFirstName(): ?string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(?string $firstName): static
+    {
+        $this->firstName = $firstName;
+
+        return $this;
+    }
+
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(?string $lastName): static
+    {
+        $this->lastName = $lastName;
+
+        return $this;
+    }
+
+    public function getHawkmail(): ?string
+    {
+        return $this->hawkmail;
+    }
+
+    public function setHawkmail(?string $hawkmail): static
+    {
+        $this->hawkmail = $hawkmail;
+
+        return $this;
     }
 }

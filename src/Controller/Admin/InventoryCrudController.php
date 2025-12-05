@@ -10,7 +10,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-#[IsGranted('ROLL_ADMIN')]
+#[IsGranted('ROLL_STUWRK')]
 class InventoryCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
@@ -45,6 +45,13 @@ class InventoryCrudController extends AbstractCrudController
                 ->hideOnIndex(),
             NumberField::new('onHand'),
             DateField::new('expirationDate'),
+            ChoiceField::new('diet')
+            ->setChoices([
+                'Vegetarian' => 'vegetarian',
+                'Vegan' => 'vegan',
+                'Halal' => 'halal',
+            ]),
+            TextField::new('sku'),
         ];
     }
 }
