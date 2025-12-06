@@ -4,35 +4,75 @@
 
 {% block body %}
 <!-- Dashboard Content -->
-
-  <!-- We're going to put whatver image we decide on here, need to elongate it as well-->
-<div>
-
-<h2 style="font-weight:700;">Stock image here</h2>
+<!-- Banner -->
+<header class="sv-banner frontpage-banner" aria-label="Hawks’ Nest pantry banner">
+<div class="sv-banner__content">
+<h1 class="sv-title">Hawks' Nest</h1>
+<p class="sv-subtitle">
+    Supporting students’ basic needs with accessible food and essential supplies.
+    We are here for you!<br>
+    For those who are able, please help us help students in need.
+</p>
 </div>
-
+</header>
 <!-- This line sets up the details for the following boxes-->
 
 <div class="optionsContainer">
-
 <!--These are the 3 boxes that we are going to use-->
 <!-- Square 1 (Left) -->
-<div class="optionsBox">
+<a href="{{ path('schedulevisit') }}" class="optionsBox">
   <h2>Schedule Visit</h2>
-  <p>Give hours/days open</p>
-</div>
+
+</a>
 
   <!-- Square 2 (Middle) -->
-<div class="optionsBox">
-  <h2>Place an Order</h2>
-  <p>Pickup orders at Building F</p>
-</div>
+{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+  <!-- Middle box when logged in -->
+  <a href="{{ path('app_placeOrders') }}" class="optionsBox">
+    <h2>Place an Order</h2>
+  </a>
+{% else %}
+  <!-- Middle box when logged out -->
+  <a href="{{ path('app_register') }}" class="optionsBox">
+    <h2>Register</h2>
+  </a>
+{% endif %}
+
 
   <!-- Square 3 (Right) -->
-<div class="optionsBox">
+<a href="{{ path('app_learn') }}" class="optionsBox">
   <h2>Learn How to Help</h2>
-  <a href="{{ path('app_learn') }}" class="button">Learn More</a>
+</a>
 </div>
 
-</div>
+
+<section class="resource-box">
+  <h3>Local Pantry Resources</h3>
+  <p><strong>These are general community resources.</strong> Some information may not be up to date. Please call ahead before visiting.</p>
+
+  <div class="resource-item">
+    <h4>Aunt Bertha</h4>
+    <a href="https://www.auntbertha.com" target="_blank">www.auntbertha.com</a>
+    <p>Search for free or reduced cost services like medical care, food, job training, and more.</p>
+  </div>
+
+  <div class="resource-item">
+    <h4>Gleaners Community Food Bank</h4>
+    <a href="https://www.gcfb.org/community-distribution-sites/" target="_blank">gcfb.org/community-distribution-sites</a>
+    <p>In response to the COVID-19 outbreak, Gleaners has expanded food distribution locations across Wayne, Oakland, Macomb, Livingston, and Monroe counties. Visit their website for a map to find the food distribution location closest to you.</p>
+  </div>
+
+  <div class="resource-item">
+    <h4>Food Pantry Locator</h4>
+    <a href="http://pantrynet.org/" target="_blank">pantrynet.org</a>
+  </div>
+
+  <div class="resource-item">
+    <h4>CALL 2-1-1</h4>
+    <p>To speak to an operator for emergency food assistance, call <strong>2-1-1</strong>. If you are unable to reach Michigan 2-1-1 by dialing directly, call the statewide toll-free number: <strong>1-844-875-9211</strong>.</p>
+  </div>
+</section>
+
+</section>
+
 {% endblock %}
