@@ -3,17 +3,72 @@
 {% block title %}Register{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
 
-    {{ form_errors(registrationForm) }}
+<div class="login-page">
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.username) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+    <form method="post" class="login-form">
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+        <h1 class="h3 mb-3 font-weight-normal">Register</h1>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+
+            <label for="{{ registrationForm.username.vars.id }}">
+            Username
+            </label>
+
+            {{ form_widget(registrationForm.username, {
+                attr: { class: 'form-control' }
+            }) }}
+
+            <label for="{{ registrationForm.plainPassword.vars.id}}">
+            Password
+            </label>
+            
+            <div class="password-wrapper">
+                {{ form_widget(registrationForm.plainPassword, {
+                    attr: { class: 'form-control' }
+                }) }}
+
+                <span class="toggle-password" onclick="togglePassword('registration_form_plainPassword', this)">
+                    SHOW
+                </span>
+            </div>
+
+            <div class="agree-terms"> 
+                {{ form_widget(registrationForm.agreeTerms) }} 
+                <label for="{{ registrationForm.agreeTerms.vars.id }}"> 
+                I agree to the terms 
+                </label> 
+            </div>
+
+            <button type="submit">
+                Register
+            </button>
+
+            <a href="{{ path('app_login') }}" class="register-btn">
+                Already have an account? <span>Log in</span>
+            </a>
+
+        {{ form_end(registrationForm) }}
+
+    </form>
+
+</div>
+
+<script>
+    function togglePassword(inputId, icon) {
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.textContent = 'HIDE';
+        } else {
+            input.type = "password";
+            icon.textContent = "SHOW";
+        }
+    }
+</script>
+
 {% endblock %}
