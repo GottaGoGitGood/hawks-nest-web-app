@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class PagesController extends AbstractController
 {
@@ -39,6 +40,7 @@ final class PagesController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_USER')]
     #[Route('/placeorders/{category}', name: 'app_placeOrdersCategory')]
     public function placeOrdersCategoryPage(string $category): Response
     {
