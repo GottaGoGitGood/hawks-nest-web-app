@@ -96,6 +96,8 @@ final class PagesController extends AbstractController
             $lineItem->setInventory($item);
             $lineItem->setQuantity($quantity);
             $userOrder->addOrderLineItem($lineItem);
+            $item->setOnHand($item->getOnHand() - $quantity);
+            $this->entityManager->persist($item);
         }
         $this->entityManager->persist($userOrder);
         $this->entityManager->flush();

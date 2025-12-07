@@ -57,6 +57,7 @@
     <div class="productGrid">
 
       {% for item in items %}
+        {% if item.onHand > 0 %}
         <div class="productCard">
 
           <input type="checkbox" id="item-{{ item.id }}-toggle" class="desc-toggle">
@@ -74,6 +75,7 @@
 
           <a href="{{ path('app_addOrder', {'id': item.id}) }}">add to cart</a>
         </div>
+        {% endif %}
       {% endfor %}
     </div>
 
