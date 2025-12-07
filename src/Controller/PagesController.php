@@ -86,4 +86,10 @@ final class PagesController extends AbstractController
     {
         return $this->render('learn.html.twig');
     }
+
+    #[Route('/previousorders', name: 'app_previousorders')]
+    public function previousOrders(): Response
+    {
+        return $this->render('previousorders.html.twig');
+    }
 }
