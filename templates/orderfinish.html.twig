@@ -1,0 +1,12 @@
+{% extends 'app.html.twig' %}
+
+{% block title %}Place Order{% endblock %}
+
+{% block body %}
+
+
+{{dump(items)}}
+<a href="{{path('app_orderSave')}}">Place Order</a>
+
+
+{% endblock %}
