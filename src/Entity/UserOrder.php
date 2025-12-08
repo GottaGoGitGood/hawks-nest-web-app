@@ -10,8 +10,9 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: UserOrderRepository::class)]
-class UserOrder
+class UserOrder implements \Stringable
 {
+    public $name;
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

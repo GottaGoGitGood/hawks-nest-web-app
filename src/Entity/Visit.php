@@ -8,8 +8,9 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: VisitRepository::class)]
-class Visit
+class Visit implements \Stringable
 {
+    public $name;
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
