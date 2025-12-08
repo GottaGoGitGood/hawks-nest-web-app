@@ -36,7 +36,6 @@ class DashboardController extends AbstractDashboardController
             yield MenuItem::linkToCrud('Visit', 'fas fa-user-clock', Visit::class);
             yield MenuItem::linkToCrud('Inventory', 'fas fa-warehouse', Inventory::class);
             yield MenuItem::linkToCrud('Order', 'fas fa-shopping-cart', UserOrder::class);
-
         }
         if ($this->isGranted('ROLE_SUPERVISOR')) {
             yield MenuItem::linkToCrud('User', 'fas fa-user', User::class);
