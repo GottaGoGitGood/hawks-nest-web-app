@@ -801,6 +801,200 @@ a:hover,
     margin-top: 0;
 }
 
+/* --- VISIT LIMIT TRACKER STYLES --- */
+
+.limit-tracker {
+    margin-bottom: 10px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #002b5c; /* Blue border to match branding */
+    border-radius: 10px;
+    background: #f0f7ff; /* Very light blue background */
+    box-shadow: 0 4px 8px rgb(0, 0, 0, 0.05);
+}
+
+.tracker-title {
+    margin-top: 0;
+    color: #002b5c;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.tracker-desc {
+    margin-bottom: 20px;
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.tracker-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+    padding: 15px 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+}
+
+.stat-label {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #666;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.stat-count {
+    margin: 5px 0;
+    color: #002b5c;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-count .max {
+    color: #999;
+    font-size: 1.5rem;
+}
+
+.stat-status {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-ok {
+    color: #155724; /* Green */
+}
+
+.status-limit {
+    color: #c00; /* Red */
+}
+
+/* Mobile fix for the stats */
+@media (max-width: 600px) {
+    .tracker-stats {
+        flex-direction: column;
+    }
+    .stat-box {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   PREVIOUS ORDERS PAGE STYLES
+   ========================================= */
+.oh-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Wrapper for the top Schedule button */
+.oh-schedule-wrapper {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+/* NEW BUTTON STYLE 1: The big "Schedule New Visit" button
+   (i Copied visual styles from .headerButtonBox so it looks the same)
+*/
+.oh-schedule-cta {
+    display: inline-block;
+    min-width: 250px;
+    padding: 0.25rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--font-color, #0f1a2a);
+    border: 2px solid black;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+.oh-schedule-cta:hover {
+    background-color: #f0f0f0;
+}
+
+/* NEW CARD STYLE: The main order card
+   (i just Copied visual styles from .sv-card so it looks the same)
+*/
+.oh-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem; /* added space between cards */
+
+    /* Visuals (Shadows, Backgrounds) */
+    padding: 1.25rem;
+    /* Layout */
+    text-align: center;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgb(0, 0, 0, 0.1);
+}
+
+/* NEW ROW STYLE: Stacks the date and status vertically */
+.oh-card-header-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+/* NEW LIST STYLE: Removes bullets for the item list */
+.oh-card ul {
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* NEW ACTION WRAPPER: Centers the bottom buttons */
+.oh-card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* NEW BUTTON STYLE 2: The card buttons (Receipt/Reorder) */
+.oh-btn {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    border: none; /* Reset border */
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.oh-btn--secondary {
+    /* Previously ghost */
+    color: #173256;
+    background: #eef2f7;
+}
+.oh-btn--secondary:hover {
+    background-color: #dfe3eb;
+}
+
+.oh-btn--primary {
+    /* Previously primary */
+    color: white;
+    background: #1f7a5b;
+}
+.oh-btn--primary:hover {
+    background-color: #176b4f;
+}
+/* =========================================
+   PREVIOUS ORDERS PAGE STYLES
+   ========================================= */
 .frontpage-banner {
     height: 360px;
 }

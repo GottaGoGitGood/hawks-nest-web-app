@@ -1,0 +1,108 @@
+{% extends 'app.html.twig' %}
+
+{% block title %}Previous Orders{% endblock %}
+
+{% block body %}
+<section class="sv">
+
+    <header class="sv-banner" aria-label="Hawks’ Nest pantry banner">
+        <div class="sv-banner__content">
+            <h1 class="sv-title">Order History</h1>
+            <p class="sv-subtitle">View past orders and check your visit eligibility.</p>
+        </div>
+    </header>
+
+    <div class="oh-card">
+        <div class="oh-schedule-wrapper"> 
+            <a href="{{ path('schedulevisit') }}" class="oh-schedule-cta"> 
+                Schedule New Visit 
+            </a> 
+        </div>
+    </div>
+           
+    <div class="oh-container"> 
+            
+        <div class="limit-tracker">
+            <h2 class="tracker-title">Your Visit Status</h2>
+            <p class="tracker-desc">
+                To ensure we can serve all visitors, visits are limited to once per week and four times per month.
+                <br>
+                <em>Check your remaining eligibility below:</em>
+            </p>
+            <div class="tracker-stats">
+                <div class="stat-box">
+                    <span class="stat-label">This Week</span>
+                    <div class="stat-count">
+                        <span class="current">1</span> / <span class="max">1</span>
+                    </div>
+                    <span class="stat-status status-limit">Limit Reached</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">November</span>
+                    <div class="stat-count">
+                        <span class="current">1</span> / <span class="max">4</span>
+                    </div>
+                    <span class="stat-status status-ok">3 Visits Left</span>
+                </div>
+            </div>
+        </div>
+
+        <article class="oh-card">
+            <div class="oh-card-header-stack">
+                <div>
+                    <h2 class="sv-h2">Order #HN-5102</h2>
+                    <p class="sv-muted">Nov 14, 2025 • 2:30 PM</p>
+                </div>
+                
+                <div>
+                    <span class="stat-status status-ok">Completed</span>
+                </div>
+            </div>
+
+            <div class="sv-line"></div>
+
+            <h3 class="sv-label-text">Items:</h3>
+            <ul>
+                <li>2x Canned Black Beans (15oz)</li>
+                <li>2x Canned Sweet Corn</li>
+                <li>1x Mixed Vegetable Soup</li>
+                <li>1x Boxed Macaroni & Cheese</li>
+            </ul>
+            
+            <div class="oh-card-actions">
+                <button class="oh-btn oh-btn--secondary">View Receipt</button>
+                <button class="oh-btn oh-btn--primary">Reorder Items</button>
+            </div>
+        </article>
+
+        <article class="oh-card">
+            <div class="oh-card-header-stack">
+                <div>
+                    <h2 class="sv-h2">Order #HN-5101</h2>
+                    <p class="sv-muted">Nov 07, 2025 • 11:15 AM</p>
+                </div>
+
+                <div>
+                    <span class="stat-status status-ok">Pick-up Ready</span>
+                </div>
+            </div>
+
+            <div class="sv-line"></div>
+
+            <h3 class="sv-label-text">Items:</h3>
+            <ul>
+                <li>1x Box Instant Oatmeal (Maple)</li>
+                <li>1x Pancake Mix</li>
+                <li>1x Shelf-Stable Almond Milk</li>
+                <li>2x Breakfast Cereal Bars</li>
+            </ul>
+
+            <div class="oh-card-actions">
+                <button class="oh-btn oh-btn--secondary">View Receipt</button>
+                <button class="oh-btn oh-btn--primary">Reorder Items</button>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

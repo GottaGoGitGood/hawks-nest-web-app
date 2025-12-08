@@ -168,4 +168,10 @@ final class PagesController extends AbstractController
     {
         return $this->requestStack->getSession()->get('cart') ?? $this->clearCart();
     }
+
+    #[Route('/previousorders', name: 'app_previousorders')]
+    public function previousOrders(): Response
+    {
+        return $this->render('previousorders.html.twig');
+    }
 }
