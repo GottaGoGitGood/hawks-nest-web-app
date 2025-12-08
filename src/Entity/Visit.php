@@ -142,4 +142,10 @@ class Visit
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        // You can change this to whatever you want shown when it's used as a string
+        return (string) ($this->name ?? $this->id);
+    }
 }
