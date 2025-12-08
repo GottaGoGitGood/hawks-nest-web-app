@@ -2,7 +2,7 @@
 
 namespace App\Enum;
 
-enum VisitStatus: string
+enum OrderStatus: string
 {
     case Draft = 'Draft';
     case InProgress = 'InProgress';

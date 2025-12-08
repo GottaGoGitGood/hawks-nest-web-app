@@ -45,6 +45,13 @@ class InventoryCrudController extends AbstractCrudController
                 ->hideOnIndex(),
             NumberField::new('onHand'),
             DateField::new('expirationDate'),
+            ChoiceField::new('diet')
+            ->setChoices([
+                'Vegetarian' => 'vegetarian',
+                'Vegan' => 'vegan',
+                'Halal' => 'halal',
+            ]),
+            TextField::new('sku'),
         ];
     }
 }

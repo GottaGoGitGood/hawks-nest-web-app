@@ -1,0 +1,25 @@
+{% extends 'app.html.twig' %}
+
+{% block title %}Place Order{% endblock %}
+
+{% block body %}
+
+<h1>Order</h1>
+    <main class="catalogMain">
+    <div class="productGrid">
+    {% for cart in items %}
+            {% set product = cart.item %}
+                <div class="productCard">
+                    <h3>{{ product.name }}</h3>
+                    <p>
+                        {{ product.brand }}<br>
+                        Exp: {{ product.expirationDate|date('m-d-y') }}<br>
+                        on hand: {{ product.onHand }}<br>
+                        <span style="color:#8b0000;">{{ product.allergens }}</span>
+                    </p>
+                </div>
+    {% endfor %}
+    </div>
+<a href="{{path('app_orderSave')}}">Place Order</a>
+    </main>
+{% endblock %}

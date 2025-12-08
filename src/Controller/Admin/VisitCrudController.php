@@ -3,11 +3,13 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Visit;
-use App\Enum\VisitStatus;
+use App\Enum\Reason;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted('ROLE_STUWRK')]
@@ -23,11 +25,15 @@ class VisitCrudController extends AbstractCrudController
     {
         return [
             AssociationField::new('user'),
-            DateTimeField::new('date'),
-            ChoiceField::new('visitStatus')
-                ->setChoices(VisitStatus::cases())
+            DateTimeField::new('visitDate'),
+            DateTimeField::new('creationDate'),
+            ChoiceField::new('reason')
+                ->setChoices(Reason::cases())
                 ->renderExpanded(false)
-                ->setLabel('Status'),
+                ->setLabel('Reason'),
+            AssociationField::new('userOrder'),
+            TextField::new('note'),
+            BooleanField::new('open'),
         ];
     }
 }

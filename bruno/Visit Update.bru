@@ -5,13 +5,16 @@ meta {
 }
 
 put {
-  url: {{hostname}}/api/visit/2/edit
+  url: {{hostname}}/api/visit/1/edit
   body: json
   auth: inherit
 }
 
 body:json {
   {
-    "status": "InProgress"
+    "reason": "Pickup An Existing Order",
+    "date": "2029-11-12",
+    "open": "false"
+    
   }
 }
