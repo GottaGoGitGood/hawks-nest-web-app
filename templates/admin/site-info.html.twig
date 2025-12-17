@@ -1,0 +1,14 @@
+{# templates/admin.html.twig #}
+
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Site Info | Skyflame{% endblock %}
+{% block content_title %}Site Info{% endblock %}
+
+{% block main %}
+<ul>
+    <li><strong>PHP version:</strong> {{ content.version.php }}</li>
+    <li><strong>Symfony version:</strong> {{ content.version.symfony }}</li>
+    <li><strong>Server:</strong> {{ content.version.web }}</li>
+</ul>
+{% endblock %}

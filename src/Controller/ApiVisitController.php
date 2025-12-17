@@ -21,7 +21,7 @@ final class ApiVisitController extends AbstractController
     ) {
     }
 
-    #[Route('/api/visit/{visit}', name: 'get_visit', methods: ['GET'], requirements: ['visit' => '\d+'])]
+    #[Route('/api/visit/{visit}', name: 'get_visit', requirements: ['visit' => '\d+'], methods: ['GET'])]
     public function getVisit(Visit $visit): JsonResponse
     {
         $result = $this->authService->authorizeUser();
