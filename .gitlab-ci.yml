@@ -1,5 +1,5 @@
 default:
-  image: micahw156/php:8.3-fpm
+  image: micahw156/php:8.4-fpm
 
 stages:
   - test
