@@ -18,7 +18,7 @@ class DashboardController extends AbstractDashboardController
     #[\Override]
     public function index(): Response
     {
-        return $this->render('dashboard.html.twig');
+        return $this->render('admin/dashboard.html.twig');
     }
 
     #[\Override]
