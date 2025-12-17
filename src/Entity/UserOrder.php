@@ -39,7 +39,7 @@ class UserOrder implements \Stringable
     /**
      * @var Collection<int, OrderLineItem>
      */
-    #[ORM\OneToMany(targetEntity: OrderLineItem::class, mappedBy: 'userOrder', orphanRemoval: true, cascade: ['persist', 'remove'])]
+    #[ORM\OneToMany(targetEntity: OrderLineItem::class, mappedBy: 'userOrder', cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[Groups(['get_order'])]
     private Collection $orderLineItems;
 
