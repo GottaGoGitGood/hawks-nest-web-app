@@ -67,7 +67,7 @@
             "symfony/runtime": true
         },
         "audit": {
-            "abandoned": "report"
+            "abandoned": "ignore"
         },
         "bump-after-update": false,
         "sort-packages": true
