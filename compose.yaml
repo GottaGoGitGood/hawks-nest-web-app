@@ -7,7 +7,7 @@ services:
   database:
     container_name: app_database
     hostname: database
-    image: mariadb:10.11
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
@@ -28,7 +28,7 @@ services:
       - ${HOME}/docker/.ssh:/home/webmxr/.ssh
     environment:
       APP_ENV: dev
-      DATABASE_URL: mysql://symfony:symfony@database:3306/app?mariadb-10.11&charset=utf8mb4
+      DATABASE_URL: mysql://symfony:symfony@database:3306/app?mariadb-11.8&charset=utf8mb4
     depends_on:
       - database
   nginx:
